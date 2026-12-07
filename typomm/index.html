@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="초고속 실시간 마크다운 에디터 Typomm의 macOS 및 Windows 설치 파일을 내려받으세요."
+    />
+    <title>Typomm v0.2.41: 다운로드</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>/* Hallmark · v2.0.0 | theme: cobalt (by request) | genre: modern-minimal | shape: Workbench | draw: d09e79 | job: download | signature: interactive macOS/Windows release ledger, one-click install command, and ASCII traffic field */
+      /* critique: cool near-white paper, 1px hairline rules, cut-corner surfaces, keycap actions, and graphite command strip; no warm tones, no pills, no eyebrow labels */
+
+      :root {
+        --color-paper: oklch(98.6% 0.005 250);
+        --color-paper-2: oklch(96.2% 0.008 252);
+        --color-paper-3: oklch(93% 0.011 252);
+        --color-ink: oklch(21% 0.028 262);
+        --color-ink-2: oklch(36% 0.022 260);
+        --color-muted: oklch(50% 0.018 258);
+        --color-rule: oklch(90% 0.009 252);
+        --color-rule-2: oklch(83% 0.012 252);
+        --color-graphite: oklch(21% 0.024 262);
+        --color-graphite-2: oklch(26.5% 0.026 262);
+        --color-graphite-ink: oklch(93% 0.010 250);
+        --color-graphite-muted: oklch(69% 0.022 256);
+        --color-accent: oklch(52% 0.19 258);
+        --color-accent-2: oklch(76% 0.13 254);
+        --color-accent-wash: oklch(95% 0.028 256);
+        --color-accent-ink: oklch(98.6% 0.005 250);
+        --color-focus: oklch(52% 0.19 258);
+        --color-accent-deep: oklch(43% 0.2 262);
+        --color-accent-edge: oklch(39% 0.16 260);
+        --color-glyph-1: oklch(89% 0.025 254);
+        --color-glyph-2: oklch(81% 0.045 255);
+        --color-glyph-3: oklch(70% 0.085 256);
+        --color-glyph-4: oklch(60% 0.13 257);
+        --color-key-face: oklch(99.4% 0.003 250);
+        --color-key-edge: oklch(80% 0.016 254);
+
+        --font-display: "Familjen Grotesk", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+        --font-body: "IBM Plex Sans", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+        --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+
+        --text-display: clamp(38px, 4.4vw, 60px);
+        --text-section: clamp(32px, 3.2vw, 44px);
+        --text-title: 22px;
+        --text-lead: 19px;
+        --text-md: 16px;
+        --text-sm: 14px;
+
+        --space-xs: 8px;
+        --space-sm: 12px;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --space-xl: 32px;
+        --space-2xl: 48px;
+        --space-3xl: 64px;
+        --section-gap-s: 120px;
+        --section-gap: 136px;
+
+        --container: 1360px;
+        --gutter: clamp(20px, 4vw, 64px);
+        --radius-card: 8px;
+        --radius-input: 6px;
+        --cut: 8px;
+        --cut-l: 16px;
+        --rule-hair: 1px;
+        --shadow-card: 0 1px 2px oklch(21% 0.028 262 / 0.06);
+        --shadow-key: 0 3px 0 0 var(--color-key-edge),
+          0 6px 8px -4px oklch(21% 0.028 262 / 0.28),
+          inset 0 1px 0 oklch(100% 0 0 / 0.9);
+        --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge),
+          0 6px 8px -4px oklch(30% 0.12 260 / 0.45),
+          inset 0 1px 0 oklch(100% 0 0 / 0.22);
+        --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
+        --tracking-display: -0.028em;
+        --dur-micro: 120ms;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        overflow-x: clip;
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-size: var(--text-md);
+        line-height: 1.55;
+        scrollbar-color: var(--color-rule-2) var(--color-paper);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--color-accent-wash);
+        color: var(--color-ink);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+        overflow-wrap: break-word;
+        min-width: 0;
+        text-wrap: balance;
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      :where(a, button):focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding-inline: var(--gutter);
+      }
+
+      /* Top navigation */
+      .site-nav {
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        background-color: var(--color-paper);
+      }
+
+      .site-nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+        gap: var(--space-md);
+      }
+
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+        text-decoration: none;
+      }
+
+      .wordmark-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+      }
+
+      .hub-link {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: var(--text-sm);
+        color: var(--color-muted);
+        text-decoration: none;
+        padding-left: var(--space-md);
+        border-left: var(--rule-hair) solid var(--color-rule-2);
+      }
+
+      .hub-link:hover {
+        color: var(--color-ink);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: var(--space-lg);
+      }
+
+      .nav-link {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-underline-offset: 0.25em;
+        transition: text-decoration-color var(--dur-micro) var(--ease-out),
+          color var(--dur-micro) var(--ease-out);
+      }
+
+      .nav-link:hover {
+        color: var(--color-ink);
+        text-decoration-color: var(--color-accent);
+      }
+
+      /* Hero with Cobalt 8x16 ASCII Field */
+      .hero {
+        position: relative;
+        min-height: calc(100svh - 65px);
+        display: flex;
+        align-items: center;
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        padding-block: var(--space-3xl);
+        overflow: hidden;
+      }
+
+      .ascii-field {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.85;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-2xl);
+        align-items: center;
+      }
+
+      .hero-title {
+        margin: 0 0 var(--space-md);
+        font-weight: 600;
+        font-size: var(--text-display);
+        line-height: 1.02;
+      }
+
+      .hero-lead {
+        margin: 0 0 var(--space-xl);
+        font-size: var(--text-lead);
+        line-height: 1.5;
+        color: var(--color-ink-2);
+        max-width: 46ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        align-items: center;
+      }
+
+      /* Keycap controls */
+      .key {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-xs);
+        border: var(--rule-hair) solid var(--color-rule-2);
+        border-radius: var(--radius-input);
+        padding: 0 var(--space-lg);
+        min-height: 48px;
+        background: var(--color-key-face);
+        color: var(--color-ink);
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 15px;
+        line-height: 1;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: var(--shadow-key);
+        transition: transform var(--dur-micro) var(--ease-out),
+          box-shadow var(--dur-micro) var(--ease-out);
+      }
+
+      .key:hover {
+        transform: translateY(-1px);
+      }
+
+      .key:active {
+        transform: translateY(3px);
+        box-shadow: var(--shadow-key-press);
+      }
+
+      .key--primary {
+        background: var(--color-accent);
+        border-color: var(--color-accent-edge);
+        color: var(--color-accent-ink);
+        box-shadow: var(--shadow-key-accent);
+      }
+
+      .key--full {
+        width: 100%;
+      }
+
+      /* Cut-corner panels */
+      .cut {
+        border: var(--rule-hair) solid var(--color-rule);
+        border-radius: var(--radius-card);
+        background: var(--color-paper);
+        box-shadow: var(--shadow-card);
+      }
+
+      @supports (corner-shape: bevel) {
+        .cut {
+          border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+          corner-shape: bevel round bevel round;
+        }
+      }
+
+      .hero-panel {
+        padding: var(--space-xl);
+        background: var(--color-paper-2);
+      }
+
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: var(--space-sm);
+        margin-bottom: var(--space-md);
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+      }
+
+      .panel-title {
+        margin: 0;
+        font-weight: 600;
+        font-size: var(--text-md);
+      }
+
+      .panel-meta {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: var(--text-sm);
+        color: var(--color-muted);
+      }
+
+      .app-summary {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        margin-bottom: var(--space-lg);
+      }
+
+      .app-summary img {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        flex-shrink: 0;
+      }
+
+      .app-name {
+        margin: 0 0 4px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 22px;
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+      }
+
+      .app-meta {
+        margin: 0;
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+      }
+
+      .quick-specs {
+        margin: 0 0 var(--space-lg);
+        padding: 0;
+        list-style: none;
+        border-top: var(--rule-hair) solid var(--color-rule);
+      }
+
+      .quick-specs li {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-md);
+        padding-block: var(--space-xs);
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        font-size: var(--text-sm);
+      }
+
+      .spec-label {
+        color: var(--color-muted);
+        font-family: var(--font-display);
+        font-weight: 500;
+      }
+
+      .spec-val {
+        font-family: var(--font-outlier);
+        color: var(--color-ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Sections */
+      .section {
+        padding-block: var(--section-gap-s);
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+      }
+
+      .section--band {
+        background: var(--color-paper-2);
+        padding-block: var(--section-gap);
+      }
+
+      .section-head {
+        margin: 0 0 var(--space-sm);
+        font-weight: 600;
+        font-size: var(--text-section);
+        line-height: 1.08;
+      }
+
+      .section-desc {
+        margin: 0 0 var(--space-2xl);
+        font-size: var(--text-lead);
+        color: var(--color-ink-2);
+        max-width: 60ch;
+      }
+
+      /* Release Ledger Table */
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      .ledger {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--color-paper);
+      }
+
+      .ledger th,
+      .ledger td {
+        padding: var(--space-md) var(--space-lg);
+        text-align: left;
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        vertical-align: middle;
+      }
+
+      .ledger th {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: var(--text-sm);
+        color: var(--color-muted);
+        background: var(--color-paper-2);
+      }
+
+      .ledger tr.highlight td {
+        background: var(--color-accent-wash);
+      }
+
+      .mono-cell {
+        font-family: var(--font-outlier);
+        font-size: var(--text-sm);
+        color: var(--color-ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .table-link {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: var(--text-sm);
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-decoration-color: var(--color-rule-2);
+        text-underline-offset: 0.2em;
+      }
+
+      .table-link:hover {
+        text-decoration-color: var(--color-accent);
+      }
+
+      /* Graphite command strip */
+      .graphite {
+        margin-top: var(--space-xl);
+        background: var(--color-graphite);
+        color: var(--color-graphite-ink);
+        padding: var(--space-xl);
+      }
+
+      .graphite-title {
+        margin: 0 0 var(--space-xs);
+        font-weight: 500;
+        font-size: var(--text-title);
+        color: var(--color-graphite-ink);
+      }
+
+      .graphite-sub {
+        margin: 0 0 var(--space-md);
+        font-size: var(--text-md);
+        color: var(--color-graphite-muted);
+        max-width: 65ch;
+      }
+
+      .cmd-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        padding: var(--space-sm) var(--space-md);
+        background: var(--color-graphite-2);
+        border: var(--rule-hair) solid var(--color-rule-2);
+        border-radius: var(--radius-input);
+      }
+
+      .cmd-code {
+        font-family: var(--font-outlier);
+        font-size: var(--text-sm);
+        color: var(--color-graphite-ink);
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .cmd-code .token {
+        color: var(--color-accent-2);
+      }
+
+      .copy-key {
+        min-height: 40px;
+        padding: 0 var(--space-md);
+        font-size: var(--text-sm);
+        flex-shrink: 0;
+      }
+
+      /* Ruled Rows for Release Notes */
+      .ruled-rows {
+        border-top: var(--rule-hair) solid var(--color-rule);
+      }
+
+      .ruled-row {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: var(--space-xl);
+        padding-block: var(--space-lg);
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        align-items: baseline;
+      }
+
+      .row-title {
+        margin: 0;
+        font-weight: 500;
+        font-size: var(--text-title);
+      }
+
+      .row-body {
+        margin: 0;
+        color: var(--color-ink-2);
+        max-width: 62ch;
+      }
+
+      /* Guide Grid */
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-xl);
+      }
+
+      .guide-card {
+        padding: var(--space-xl);
+      }
+
+      .guide-card h3 {
+        margin: 0 0 var(--space-sm);
+        font-weight: 500;
+        font-size: var(--text-title);
+      }
+
+      .guide-card p {
+        margin: 0;
+        color: var(--color-ink-2);
+        font-size: var(--text-md);
+      }
+
+      .inline-code {
+        font-family: var(--font-outlier);
+        font-size: var(--text-sm);
+        padding: 4px var(--space-xs);
+        border-radius: 4px;
+        background: var(--color-paper-3);
+        color: var(--color-ink);
+      }
+
+      /* Footer */
+      .site-footer {
+        padding-block: var(--space-2xl);
+        color: var(--color-muted);
+        font-size: var(--text-sm);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--space-md);
+        align-items: center;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: var(--space-lg);
+        align-items: center;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          min-height: auto;
+          padding-block: var(--space-2xl);
+        }
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ruled-row {
+          grid-template-columns: minmax(0, 1fr);
+          gap: var(--space-xs);
+        }
+        .guide-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ledger th:nth-child(3),
+        .ledger td:nth-child(3) {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .key,
+        .nav-link {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="container site-nav-inner">
+        <div class="brand-group">
+          <a class="wordmark" href="./">
+            <img class="wordmark-icon" src="./icon.png" alt="Typomm" />
+            <span>Typomm</span>
+          </a>
+          <a class="hub-link" href="../">ToolsInbox</a>
+        </div>
+        <nav class="nav-links" aria-label="주요 메뉴">
+          <a class="nav-link" href="#releases">설치 파일</a>
+          <a class="nav-link" href="#notes">변경 사항</a>
+          <a class="nav-link" href="#guide">설치 안내</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <canvas class="ascii-field" id="ascii-field" aria-hidden="true"></canvas>
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">Typomm 데스크톱을 바로 내려받으세요.</h1>
+            <p class="hero-lead">
+              로컬 문서를 즉시 열고 실시간으로 편집하는 초경량 마크다운 에디터입니다.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="key key--primary"
+                href="./downloads/Typomm_0.2.41_aarch64.dmg"
+                download="Typomm_0.2.41_aarch64.dmg"
+              >
+                macOS 다운로드
+              </a>
+              <a
+                class="key"
+                href="./downloads/Typomm_0.2.41_x64-setup.exe"
+                download="Typomm_0.2.41_x64-setup.exe"
+              >
+                Windows 다운로드
+              </a>
+            </div>
+          </div>
+
+          <aside class="cut hero-panel" aria-label="최신 릴리즈 정보">
+            <div class="panel-header">
+              <h2 class="panel-title">최신 릴리즈</h2>
+              <span class="panel-meta version-badge" id="hero-version">v0.2.41</span>
+            </div>
+            <div class="app-summary">
+              <img src="./icon.png" alt="Typomm 아이콘" />
+              <div>
+                <p class="app-name">Typomm</p>
+                <p class="app-meta">2026-12-07 배포</p>
+              </div>
+            </div>
+            <ul class="quick-specs">
+              <li>
+                <span class="spec-label">macOS (Apple Silicon)</span>
+                <span class="spec-val" id="spec-dmg">10.7 MiB</span>
+              </li>
+              <li>
+                <span class="spec-label">Windows (EXE 설치)</span>
+                <span class="spec-val" id="spec-exe">7.0 MiB</span>
+              </li>
+              <li>
+                <span class="spec-label">Windows (MSI 패키지)</span>
+                <span class="spec-val" id="spec-msi">8.0 MiB</span>
+              </li>
+            </ul>
+            <a class="key key--full" href="#mac-terminal">macOS 터미널 원클릭 설치</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="releases">
+        <div class="container">
+          <h2 class="section-head">설치 파일 목록</h2>
+          <p class="section-desc">
+            운영체제와 패키징 형식에 맞는 설치 파일을 선택해 바로 내려받을 수 있습니다.
+          </p>
+
+          <div class="cut table-wrap">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th scope="col">플랫폼</th>
+                  <th scope="col">패키지 파일</th>
+                  <th scope="col">형식</th>
+                  <th scope="col">크기</th>
+                  <th scope="col">다운로드</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight">
+                  <td>macOS (Apple Silicon)</td>
+                  <td class="mono-cell">Typomm_0.2.41_aarch64.dmg</td>
+                  <td>M1~M4 DMG 설치 이미지</td>
+                  <td class="mono-cell" id="size-dmg">10.7 MiB</td>
+                  <td>
+                    <a
+                      class="table-link"
+                      href="./downloads/Typomm_0.2.41_aarch64.dmg"
+                      download="Typomm_0.2.41_aarch64.dmg"
+                    >
+                      내려받기
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Windows (권장 설치형)</td>
+                  <td class="mono-cell">Typomm_0.2.41_x64-setup.exe</td>
+                  <td>64-bit EXE 설치파일</td>
+                  <td class="mono-cell" id="size-exe">7.0 MiB</td>
+                  <td>
+                    <a
+                      class="table-link"
+                      href="./downloads/Typomm_0.2.41_x64-setup.exe"
+                      download="Typomm_0.2.41_x64-setup.exe"
+                    >
+                      내려받기
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Windows (MSI 패키지)</td>
+                  <td class="mono-cell">Typomm_0.2.41_x64_en-US.msi</td>
+                  <td>64-bit MSI 패키지</td>
+                  <td class="mono-cell" id="size-msi">8.0 MiB</td>
+                  <td>
+                    <a
+                      class="table-link"
+                      href="./downloads/Typomm_0.2.41_x64_en-US.msi"
+                      download="Typomm_0.2.41_x64_en-US.msi"
+                    >
+                      내려받기
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cut graphite" id="mac-terminal">
+            <h3 class="graphite-title">macOS 터미널 원클릭 설치</h3>
+            <p class="graphite-sub">
+              최신 버전 다운로드, Applications 폴더 교체, Gatekeeper 격리 속성 제거까지 한 번에 실행합니다.
+            </p>
+            <div class="cmd-bar">
+              <code class="cmd-code" id="cmd-text">
+                <span class="token">curl</span> -fsSL https://toolsinbox.github.io/typomm/install.sh | <span class="token">bash</span>
+              </code>
+              <button type="button" class="key copy-key" id="copy-btn">복사</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--band" id="notes">
+        <div class="container">
+          <h2 class="section-head">v0.2.41 주요 변경 사항</h2>
+          <p class="section-desc">
+            업데이트 및 배포 경로를 ToolsInbox 페이지로 통합하고 안정성을 검증했습니다.
+          </p>
+
+          <div class="ruled-rows">
+            <div class="ruled-row">
+              <h3 class="row-title">ToolsInbox 업데이트 경로 전환</h3>
+              <p class="row-body">
+                앱 내 자동 업데이터 엔드포인트와 버전 확인 페이지 주소를 ToolsInbox 도메인으로 이전해 일관된 배포 채널을 제공합니다.
+              </p>
+            </div>
+            <div class="ruled-row">
+              <h3 class="row-title">에디터 기본 바 커서 유지</h3>
+              <p class="row-body">
+                WYSIWYG 및 소스 코드 에디터 모두 기본 바 형태 커서를 유지해 입력 가독성을 일관되게 제공합니다.
+              </p>
+            </div>
+            <div class="ruled-row">
+              <h3 class="row-title">원클릭 설치 스크립트 갱신</h3>
+              <p class="row-body">
+                macOS 터미널 설치 스크립트가 새 버전 메타데이터와 DMG 경로를 직접 조회해 즉시 업그레이드합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="guide">
+        <div class="container">
+          <h2 class="section-head">설치 및 실행 안내</h2>
+          <p class="section-desc">
+            공증 없는 개인 배포 빌드이므로 최초 실행 시 운영체제 보안 안내가 표시될 수 있습니다.
+          </p>
+
+          <div class="guide-grid">
+            <article class="cut guide-card">
+              <h3>macOS 터미널 자동 설치</h3>
+              <p>
+                상단의 <code class="inline-code">install.sh</code> 명령을 실행하면 손상 경고 없이 Applications 폴더에 바로 설치됩니다.
+              </p>
+            </article>
+            <article class="cut guide-card">
+              <h3>macOS DMG 직접 설치</h3>
+              <p>
+                DMG 내부 앱을 복사한 뒤 실행 경고가 보이면 터미널에서 <code class="inline-code">xattr -cr /Applications/Typomm.app</code>을 실행하세요.
+              </p>
+            </article>
+            <article class="cut guide-card">
+              <h3>Windows SmartScreen</h3>
+              <p>
+                설치 파일 실행 시 보호 안내 창이 열리면 추가 정보를 누른 뒤 실행 버튼을 선택하면 설치가 진행됩니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Typomm Desktop</span>
+        <div class="footer-links">
+          <a class="nav-link" href="../">ToolsInbox</a>
+          <a class="nav-link" href="./version.json">version.json</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var copyBtn = document.getElementById("copy-btn");
+        var cmdText = document.getElementById("cmd-text");
+        if (copyBtn && cmdText) {
+          copyBtn.addEventListener("click", function () {
+            navigator.clipboard.writeText(cmdText.textContent.trim()).then(function () {
+              copyBtn.textContent = "복사됨";
+              setTimeout(function () {
+                copyBtn.textContent = "복사";
+              }, 1600);
+            });
+          });
+        }
+
+        // Cobalt 8x16 ASCII Field
+        var canvas = document.getElementById("ascii-field");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var chars = " .:-=+*#%@";
+        var styles = getComputedStyle(document.documentElement);
+        var palette = [
+          styles.getPropertyValue("--color-glyph-1").trim(),
+          styles.getPropertyValue("--color-glyph-2").trim(),
+          styles.getPropertyValue("--color-glyph-3").trim(),
+          styles.getPropertyValue("--color-glyph-4").trim()
+        ];
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var t = 0;
+
+        function drawField() {
+          var rect = canvas.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.font = '12px "JetBrains Mono", monospace';
+          var cw = 12;
+          var ch = 16;
+          var cols = Math.ceil(canvas.width / cw);
+          var rows = Math.ceil(canvas.height / ch);
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              var progress = c / Math.max(1, cols);
+              if (progress < 0.42) continue;
+              var v =
+                Math.sin(c * 0.22 + t * 0.8) * Math.cos(r * 0.31 - t * 0.5) +
+                Math.sin((c + r) * 0.14 - t * 0.4);
+              var norm = (v + 2) / 4;
+              var weight = Math.min(1, Math.max(0, (progress - 0.42) * 1.7));
+              var idx = Math.floor(norm * weight * (chars.length - 1));
+              if (idx <= 0) continue;
+              var colorIdx = Math.min(3, Math.floor((idx / chars.length) * 4));
+              ctx.fillStyle = palette[colorIdx];
+              ctx.fillText(chars[idx], c * cw, r * ch + 12);
+            }
+          }
+        }
+
+        drawField();
+        window.addEventListener("resize", drawField);
+
+        if (!reduced) {
+          var timer = null;
+          var observer = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+              if (!timer) {
+                timer = setInterval(function () {
+                  t += 0.08;
+                  drawField();
+                }, 33);
+              }
+            } else if (timer) {
+              clearInterval(timer);
+              timer = null;
+            }
+          });
+          observer.observe(canvas);
+        }
+      })();
+    </script>
+  </body>
+</html>

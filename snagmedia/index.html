@@ -348,7 +348,7 @@
           <a
             id="mac-dmg-btn"
             class="download-btn"
-            href="https://github.com/imredcat/SnagMedia/releases/download/v0.1.0/SnagMedia-0.1.0-arm64.dmg"
+            href="https://github.com/toolsinbox/SnagMedia/releases/download/v0.1.0/SnagMedia-0.1.0-arm64.dmg"
           >
             macOS 다운로드 (.dmg)
           </a>
@@ -366,7 +366,7 @@
           <a
             id="win-setup-btn"
             class="download-btn"
-            href="https://github.com/imredcat/SnagMedia/releases/download/v0.1.0/SnagMedia.Setup.0.1.0.exe"
+            href="https://github.com/toolsinbox/SnagMedia/releases/download/v0.1.0/SnagMedia.Setup.0.1.0.exe"
           >
             Windows 다운로드 (.exe)
           </a>
@@ -384,7 +384,7 @@
           <a
             id="win-port-btn"
             class="download-btn"
-            href="https://github.com/imredcat/SnagMedia/releases/download/v0.1.0/SnagMedia.0.1.0.exe"
+            href="https://github.com/toolsinbox/SnagMedia/releases/download/v0.1.0/SnagMedia.0.1.0.exe"
           >
             포터블 다운로드 (.exe)
           </a>
@@ -459,7 +459,7 @@
           });
         }
 
-        fetch("https://api.github.com/repos/imredcat/SnagMedia/releases/latest")
+        fetch("https://api.github.com/repos/toolsinbox/SnagMedia/releases/latest")
           .then(function (res) {
             if (!res.ok) throw new Error("HTTP " + res.status);
             return res.json();

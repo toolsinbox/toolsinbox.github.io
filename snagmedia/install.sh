@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="imredcat/SnagMedia"
+REPO="toolsinbox/SnagMedia"
 APP_NAME="SnagMedia.app"
 DEST_APP="/Applications/${APP_NAME}"
 TMP_DIR="$(mktemp -d)"

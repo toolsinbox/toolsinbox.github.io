@@ -1,12 +1,723 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="refresh" content="0; url=./snagmedia/" />
-  <title>ToolsInbox - SnagMedia</title>
-</head>
-<body>
-  <p><a href="./snagmedia/">SnagMedia 다운로드 페이지로 이동</a></p>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ToolsInbox 데스크톱 유틸리티와 SnagMedia macOS·Windows 설치 파일을 내려받으세요." />
+    <title>ToolsInbox: SnagMedia</title>
+    <link rel="icon" type="image/png" href="./snagmedia/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>/* Hallmark · v2.0.0 | theme: cobalt (by request) | genre: modern-minimal | shape: Workbench | signature: interactive macOS/Windows release ledger and ASCII traffic field */
+      /* critique: cool near-white paper, 1px hairline rules, cut-corner surfaces, keycap actions, and graphite command strip; no warm tones, no pills, no eyebrow labels */
+
+      :root {
+        --color-paper: oklch(98.6% 0.005 250);
+        --color-paper-2: oklch(96.2% 0.008 252);
+        --color-paper-3: oklch(93% 0.011 252);
+        --color-ink: oklch(21% 0.028 262);
+        --color-ink-2: oklch(36% 0.022 260);
+        --color-muted: oklch(50% 0.018 258);
+        --color-rule: oklch(90% 0.009 252);
+        --color-rule-2: oklch(83% 0.012 252);
+        --color-graphite: oklch(21% 0.024 262);
+        --color-graphite-2: oklch(26.5% 0.026 262);
+        --color-graphite-ink: oklch(93% 0.010 250);
+        --color-graphite-muted: oklch(69% 0.022 256);
+        --color-accent: oklch(52% 0.19 258);
+        --color-accent-2: oklch(76% 0.13 254);
+        --color-accent-wash: oklch(95% 0.028 256);
+        --color-accent-ink: oklch(98.6% 0.005 250);
+        --color-focus: oklch(52% 0.19 258);
+        --color-accent-deep: oklch(43% 0.2 262);
+        --color-accent-edge: oklch(39% 0.16 260);
+        --color-glyph-1: oklch(89% 0.025 254);
+        --color-glyph-2: oklch(81% 0.045 255);
+        --color-glyph-3: oklch(70% 0.085 256);
+        --color-glyph-4: oklch(60% 0.13 257);
+        --color-key-face: oklch(99.4% 0.003 250);
+        --color-key-edge: oklch(80% 0.016 254);
+
+        --font-display: "Familjen Grotesk", system-ui, sans-serif;
+        --font-body: "IBM Plex Sans", system-ui, sans-serif;
+        --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+
+        --radius-card: 8px;
+        --radius-input: 6px;
+        --cut: 8px;
+        --cut-l: 16px;
+        --rule-hair: 1px;
+        --shadow-card: 0 1px 2px oklch(21% 0.028 262 / 0.06);
+        --shadow-key: 0 3px 0 0 var(--color-key-edge),
+          0 6px 8px -4px oklch(21% 0.028 262 / 0.28),
+          inset 0 1px 0 oklch(100% 0 0 / 0.9);
+        --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge),
+          0 6px 8px -4px oklch(30% 0.12 260 / 0.45),
+          inset 0 1px 0 oklch(100% 0 0 / 0.22);
+        --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
+        --tracking-display: -0.028em;
+        --dur-micro: 120ms;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        overflow-x: clip;
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.55;
+        scrollbar-color: var(--color-rule-2) var(--color-paper);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--color-accent-wash);
+        color: var(--color-ink);
+      }
+
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      :where(a, button):focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Top navigation */
+      .site-nav {
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        background-color: var(--color-paper);
+      }
+
+      .site-nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        gap: 16px;
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+        text-decoration: none;
+      }
+
+      .wordmark-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-link {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 14px;
+        color: var(--color-ink-2);
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-underline-offset: 0.25em;
+        transition: text-decoration-color var(--dur-micro) var(--ease-out),
+          color var(--dur-micro) var(--ease-out);
+      }
+
+      .nav-link:hover {
+        color: var(--color-ink);
+        text-decoration-color: var(--color-accent);
+      }
+
+      /* Hero with ASCII Field canvas */
+      .hero {
+        position: relative;
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        padding: 72px 0 64px;
+        overflow: hidden;
+      }
+
+      .ascii-field {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.85;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 40px;
+        align-items: center;
+      }
+
+      .hero-title {
+        margin: 0 0 16px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: clamp(36px, 5vw, 56px);
+        line-height: 1.02;
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+        overflow-wrap: break-word;
+        min-width: 0;
+      }
+
+      .hero-lead {
+        margin: 0 0 28px;
+        font-size: 18px;
+        color: var(--color-ink-2);
+        max-width: 48ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      /* Keycap controls */
+      .key {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: var(--rule-hair) solid var(--color-rule-2);
+        border-radius: var(--radius-input);
+        padding: 0 20px;
+        min-height: 48px;
+        background: var(--color-key-face);
+        color: var(--color-ink);
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 15px;
+        line-height: 1;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: var(--shadow-key);
+        transition: transform var(--dur-micro) var(--ease-out),
+          box-shadow var(--dur-micro) var(--ease-out);
+      }
+
+      .key:hover {
+        transform: translateY(-1px);
+      }
+
+      .key:active {
+        transform: translateY(3px);
+        box-shadow: var(--shadow-key-press);
+      }
+
+      .key--primary {
+        background: var(--color-accent);
+        border-color: var(--color-accent-edge);
+        color: var(--color-accent-ink);
+        box-shadow: var(--shadow-key-accent);
+      }
+
+      /* Cut-corner panels */
+      .cut {
+        border: var(--rule-hair) solid var(--color-rule);
+        border-radius: var(--radius-card);
+        background: var(--color-paper);
+        box-shadow: var(--shadow-card);
+      }
+
+      @supports (corner-shape: bevel) {
+        .cut {
+          border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+          corner-shape: bevel round bevel round;
+        }
+      }
+
+      .hero-panel {
+        padding: 24px;
+        background: var(--color-paper-2);
+      }
+
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+      }
+
+      .panel-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+      }
+
+      .panel-meta {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--color-muted);
+      }
+
+      .app-summary {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .app-summary img {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .app-summary h2 {
+        margin: 0 0 4px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 20px;
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+      }
+
+      .app-summary p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--color-ink-2);
+      }
+
+      /* Release Ledger Table */
+      .section {
+        padding: 56px 0;
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+      }
+
+      .section-head {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 1.1;
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+      }
+
+      .section-desc {
+        margin: 0 0 24px;
+        font-size: 15px;
+        color: var(--color-ink-2);
+      }
+
+      .ledger {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--color-paper);
+      }
+
+      .ledger th,
+      .ledger td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        vertical-align: middle;
+      }
+
+      .ledger th {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--color-muted);
+        background: var(--color-paper-2);
+      }
+
+      .ledger tr.highlight td {
+        background: var(--color-accent-wash);
+      }
+
+      .mono-cell {
+        font-family: var(--font-outlier);
+        font-size: 13px;
+        color: var(--color-ink);
+      }
+
+      .table-link {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 14px;
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-decoration-color: var(--color-rule-2);
+        text-underline-offset: 0.2em;
+      }
+
+      .table-link:hover {
+        text-decoration-color: var(--color-accent);
+      }
+
+      /* Graphite command strip */
+      .graphite {
+        background: var(--color-graphite);
+        color: var(--color-graphite-ink);
+        padding: 24px;
+      }
+
+      .graphite-title {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 16px;
+        color: var(--color-graphite-ink);
+      }
+
+      .graphite-sub {
+        margin: 0 0 16px;
+        font-size: 14px;
+        color: var(--color-graphite-muted);
+      }
+
+      .cmd-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--color-graphite-2);
+        border: var(--rule-hair) solid var(--color-rule-2);
+        border-radius: var(--radius-input);
+      }
+
+      .cmd-code {
+        font-family: var(--font-outlier);
+        font-size: 13px;
+        color: var(--color-graphite-ink);
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .cmd-code .token {
+        color: var(--color-accent-2);
+      }
+
+      .copy-key {
+        min-height: 36px;
+        padding: 0 16px;
+        font-size: 13px;
+      }
+
+      /* Footer */
+      .site-footer {
+        padding: 36px 0 48px;
+        color: var(--color-muted);
+        font-size: 14px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+      }
+
+      @media (max-width: 820px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ledger th:nth-child(3),
+        .ledger td:nth-child(3) {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .key,
+        .nav-link {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="container site-nav-inner">
+        <a class="wordmark" href="./">
+          <img class="wordmark-icon" src="./snagmedia/icon.png" alt="ToolsInbox" />
+          <span>ToolsInbox</span>
+        </a>
+        <nav class="nav-links" aria-label="주요 메뉴">
+          <a class="nav-link" href="./snagmedia/">SnagMedia</a>
+          <a class="nav-link" href="#releases">다운로드</a>
+          <a class="nav-link" href="https://github.com/imredcat/SnagMedia" target="_blank" rel="noreferrer">소스 코드</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <canvas class="ascii-field" id="ascii-field" aria-hidden="true"></canvas>
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">필요한 작업 도구만 간결하게 모았습니다.</h1>
+            <p class="hero-lead">
+              내장 브라우저, 자동 소리 감지 녹음, 오디오·비디오 편집까지 한 번에 처리하는 SnagMedia를 바로 내려받으세요.
+            </p>
+            <div class="hero-actions">
+              <a class="key key--primary" href="./snagmedia/">SnagMedia 다운로드</a>
+              <a class="key" href="#releases">버전 목록 보기</a>
+            </div>
+          </div>
+
+          <aside class="cut hero-panel" aria-label="대표 앱 정보">
+            <div class="panel-header">
+              <h2 class="panel-title">대표 데스크톱 앱</h2>
+              <span class="panel-meta" id="hero-version">v0.1.1</span>
+            </div>
+            <div class="app-summary">
+              <img src="./snagmedia/icon.png" alt="SnagMedia 아이콘" />
+              <div>
+                <h2>SnagMedia</h2>
+                <p>macOS Apple Silicon 및 Windows 64-bit 지원</p>
+              </div>
+            </div>
+            <a class="key" style="width: 100%" href="./snagmedia/">설치 안내 및 파일 받기</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="releases">
+        <div class="container">
+          <h2 class="section-head">설치 파일 목록</h2>
+          <p class="section-desc">운영체제에 맞는 설치 패키지를 선택해 바로 내려받을 수 있습니다.</p>
+
+          <div class="cut" style="overflow-x: auto">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th scope="col">플랫폼</th>
+                  <th scope="col">패키지 파일</th>
+                  <th scope="col">구성</th>
+                  <th scope="col">다운로드</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight">
+                  <td>macOS (Apple Silicon)</td>
+                  <td class="mono-cell" id="cell-mac-name">SnagMedia-0.1.0-arm64.dmg</td>
+                  <td>DMG 설치 이미지</td>
+                  <td>
+                    <a
+                      id="cell-mac-link"
+                      class="table-link"
+                      href="https://github.com/imredcat/SnagMedia/releases/latest"
+                    >
+                      내려받기
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Windows (설치형)</td>
+                  <td class="mono-cell" id="cell-win-setup-name">SnagMedia.Setup.0.1.0.exe</td>
+                  <td>ffmpeg 및 yt-dlp 포함</td>
+                  <td>
+                    <a
+                      id="cell-win-setup-link"
+                      class="table-link"
+                      href="https://github.com/imredcat/SnagMedia/releases/latest"
+                    >
+                      내려받기
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Windows (포터블)</td>
+                  <td class="mono-cell" id="cell-win-port-name">SnagMedia.0.1.0.exe</td>
+                  <td>무설치 단일 실행 파일</td>
+                  <td>
+                    <a
+                      id="cell-win-port-link"
+                      class="table-link"
+                      href="https://github.com/imredcat/SnagMedia/releases/latest"
+                    >
+                      내려받기
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cut graphite" style="margin-top: 24px">
+            <h3 class="graphite-title">macOS 터미널 원클릭 설치</h3>
+            <p class="graphite-sub">
+              최신 앱 다운로드와 Applications 폴더 설치, Gatekeeper 격리 해제를 한 번에 실행합니다.
+            </p>
+            <div class="cmd-bar">
+              <code class="cmd-code" id="cmd-text">
+                <span class="token">curl</span> -fsSL https://toolsinbox.github.io/snagmedia/install.sh | <span class="token">bash</span>
+              </code>
+              <button type="button" class="key copy-key" id="copy-btn">복사</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ToolsInbox</span>
+        <a class="nav-link" href="./snagmedia/">SnagMedia 페이지</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Copy install command
+        var copyBtn = document.getElementById("copy-btn");
+        var cmdText = document.getElementById("cmd-text");
+        if (copyBtn && cmdText) {
+          copyBtn.addEventListener("click", function () {
+            navigator.clipboard.writeText(cmdText.textContent.trim()).then(function () {
+              copyBtn.textContent = "복사됨";
+              setTimeout(function () {
+                copyBtn.textContent = "복사";
+              }, 1600);
+            });
+          });
+        }
+
+        // Load latest release links (toolsinbox/SnagMedia first, fallback imredcat/SnagMedia)
+        function applyRelease(rel) {
+          if (rel.tag_name) {
+            document.getElementById("hero-version").textContent = rel.tag_name;
+          }
+          var assets = rel.assets || [];
+          var pick = function (fn) {
+            return assets.find(function (a) { return fn(a.name); });
+          };
+          var dmg = pick(function (n) { return n.endsWith(".dmg"); });
+          var setup = pick(function (n) { return n.endsWith(".exe") && n.toLowerCase().includes("setup"); });
+          var port = pick(function (n) { return n.endsWith(".exe") && !n.toLowerCase().includes("setup"); });
+          if (dmg) {
+            document.getElementById("cell-mac-link").href = dmg.browser_download_url;
+            document.getElementById("cell-mac-name").textContent = dmg.name;
+          }
+          if (setup) {
+            document.getElementById("cell-win-setup-link").href = setup.browser_download_url;
+            document.getElementById("cell-win-setup-name").textContent = setup.name;
+          }
+          if (port) {
+            document.getElementById("cell-win-port-link").href = port.browser_download_url;
+            document.getElementById("cell-win-port-name").textContent = port.name;
+          }
+        }
+
+        fetch("https://api.github.com/repos/toolsinbox/SnagMedia/releases/latest")
+          .then(function (r) {
+            if (!r.ok) throw new Error("404");
+            return r.json();
+          })
+          .then(applyRelease)
+          .catch(function () {
+            fetch("https://api.github.com/repos/imredcat/SnagMedia/releases/latest")
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (rel) { if (rel) applyRelease(rel); })
+              .catch(function () {});
+          });
+
+        // Cobalt 8x16 ASCII Field
+        var canvas = document.getElementById("ascii-field");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var chars = " .:-=+*#%@";
+        var styles = getComputedStyle(document.documentElement);
+        var palette = [
+          styles.getPropertyValue("--color-glyph-1").trim(),
+          styles.getPropertyValue("--color-glyph-2").trim(),
+          styles.getPropertyValue("--color-glyph-3").trim(),
+          styles.getPropertyValue("--color-glyph-4").trim()
+        ];
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var t = 0;
+
+        function drawField() {
+          var rect = canvas.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.font = '12px "JetBrains Mono", monospace';
+          var cw = 12;
+          var ch = 16;
+          var cols = Math.ceil(canvas.width / cw);
+          var rows = Math.ceil(canvas.height / ch);
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              var progress = c / Math.max(1, cols);
+              if (progress < 0.42) continue;
+              var v =
+                Math.sin(c * 0.22 + t * 0.8) * Math.cos(r * 0.31 - t * 0.5) +
+                Math.sin((c + r) * 0.14 + t * 0.4);
+              var norm = Math.max(0, Math.min(1, (v + 2) / 4)) * (progress - 0.35);
+              var idx = Math.min(chars.length - 1, Math.floor(norm * chars.length));
+              if (idx <= 1) continue;
+              var colIdx = Math.min(palette.length - 1, Math.floor(norm * palette.length));
+              ctx.fillStyle = palette[colIdx];
+              ctx.fillText(chars[idx], c * cw, r * ch + 12);
+            }
+          }
+        }
+
+        drawField();
+        window.addEventListener("resize", drawField);
+        if (!reduced) {
+          setInterval(function () {
+            t += 0.05;
+            drawField();
+          }, 33);
+        }
+      })();
+    </script>
+  </body>
 </html>

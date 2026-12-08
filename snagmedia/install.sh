@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPOS=("toolsinbox/SnagMedia" "imredcat/SnagMedia")
 APP_NAME="SnagMedia.app"
 DEST_APP="/Applications/${APP_NAME}"
 TMP_DIR="$(mktemp -d)"
@@ -12,13 +11,11 @@ cleanup() {
 trap cleanup EXIT
 
 echo "최신 SnagMedia 릴리스 정보를 확인하는 중..."
-ZIP_URL=""
-for REPO in "${REPOS[@]}"; do
-  ZIP_URL="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null | grep -o '"browser_download_url": *"[^"]*-mac\.zip"' | head -n 1 | cut -d'"' -f4 || true)"
-  if [[ -n "$ZIP_URL" ]]; then
-    break
-  fi
-done
+ZIP_URL="$(curl -fsSL "https://api.github.com/repos/toolsinbox/toolsinbox.github.io/releases?per_page=10" 2>/dev/null | grep -o '"browser_download_url": *"[^"]*SnagMedia-[^"]*-mac\.zip"' | head -n 1 | cut -d'"' -f4 || true)"
+
+if [[ -z "$ZIP_URL" ]]; then
+  ZIP_URL="$(curl -fsSL "https://api.github.com/repos/imredcat/SnagMedia/releases/latest" 2>/dev/null | grep -o '"browser_download_url": *"[^"]*-mac\.zip"' | head -n 1 | cut -d'"' -f4 || true)"
+fi
 
 if [[ -z "$ZIP_URL" ]]; then
   echo "macOS 설치 패키지를 찾지 못했습니다." >&2

@@ -1,0 +1,440 @@
+/* Coral Stationery Theme for ToolsInbox */
+:root {
+  color-scheme: light;
+  --color-paper: #f7f4ef;
+  --color-paper-2: #efeae2;
+  --color-paper-3: #e7e0d6;
+  --color-cotton: #fcfaf6;
+  --color-ink: #231f1d;
+  --color-ink-2: #3d3733;
+  --color-muted: #6e6760;
+  --color-rule: #dfd9d0;
+  --color-rule-2: #cfc7bc;
+  --color-coral: #d45c43;
+  --color-coral-2: #b94831;
+  --color-coral-soft: rgba(212, 92, 67, 0.11);
+  --color-coral-ink: #9c3823;
+  --color-board: #262320;
+  --color-board-hover: #36322e;
+  --color-board-type: #f7f4ef;
+
+  --font-display: "General Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-stock: 8px;
+  --radius-input: 6px;
+  --edge-stock: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(75, 55, 40, 0.07), 0 0 0 1px rgba(75, 55, 40, 0.13), 0 1px 0 rgba(75, 55, 40, 0.07);
+  --cast-stock: 6px 5px 12px -6px rgba(75, 55, 40, 0.24);
+  --cast-stock-lift: 12px 10px 20px -8px rgba(75, 55, 40, 0.24);
+  --press-groove: inset 1px 1.5px 2px rgba(75, 55, 40, 0.13), inset -1px -1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(75, 55, 40, 0.14);
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.site {
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper);
+}
+
+.site__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 70px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.wordmark__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-coral);
+}
+
+.site__nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site__link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.32em;
+  transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.site__link:hover,
+.site__link[aria-current="page"] {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-coral);
+}
+
+/* Letterpress Controls */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-stock);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--cast-stock-lift);
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.btn--card {
+  background-color: var(--color-cotton);
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%);
+  color: var(--color-ink);
+  text-shadow: 0.5px 0.75px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+}
+
+.btn--ink {
+  background-color: var(--color-board);
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 55%);
+  color: var(--color-board-type);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.45), var(--cast-stock);
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+.btn--ink:hover {
+  background-color: var(--color-board-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  transition-duration: var(--dur-micro);
+}
+
+.btn:active::after {
+  opacity: 0;
+}
+
+/* Stationery Cards & Desk Band */
+.desk-band {
+  background-color: var(--color-paper-2);
+  background-image: radial-gradient(ellipse at 18% 0%, rgba(255, 252, 246, 0.75), transparent 60%);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.stock-card {
+  background-color: var(--color-cotton);
+  background-image: linear-gradient(105deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 55%);
+  border-radius: var(--radius-stock);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  padding: 24px;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1.5px solid var(--color-coral);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-coral-ink);
+  background: var(--color-coral-soft);
+  letter-spacing: 0.01em;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  border: 1px solid var(--color-rule);
+}
+
+.tag--coral {
+  background: var(--color-coral-soft);
+  color: var(--color-coral-ink);
+  border-color: rgba(212, 92, 67, 0.35);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+}
+
+/* App Hero */
+.app-hero {
+  padding: 52px 0 44px;
+}
+
+.app-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.app-hero__icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 18px;
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+}
+
+.app-hero__title {
+  margin: 4px 0 0;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.app-hero__subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-muted);
+  max-width: 560px;
+}
+
+/* Download Grid */
+.section-wrap {
+  padding: 40px 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.platform-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.platform-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.platform-meta {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.file-name {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-ink-2);
+  word-break: break-all;
+}
+
+.download-card .btn {
+  width: 100%;
+}
+
+/* Install Command Box */
+.section-title {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.helper-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+
+.install-cmd-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 10px 12px 10px 14px;
+  border-radius: var(--radius-input);
+  background: var(--color-paper);
+  box-shadow: var(--press-groove);
+}
+
+.install-cmd-text {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-ink);
+  background: transparent;
+  border: none;
+  padding: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.changelog-list,
+.guide-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14.5px;
+  color: var(--color-ink-2);
+}
+
+.changelog-list li + li,
+.guide-list li + li {
+  margin-top: 8px;
+}
+
+.changelog-list strong,
+.guide-list strong {
+  color: var(--color-ink);
+}
+
+/* Footer */
+.foot {
+  border-top: 1px solid var(--color-rule);
+  padding: 28px 0 48px;
+}
+
+.foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--color-muted);
+}
+
+.foot__links {
+  display: flex;
+  gap: 20px;
+}
+
+.foot__links a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.foot__links a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 820px) {
+  .download-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

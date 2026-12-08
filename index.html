@@ -3,177 +3,183 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta
       name="description"
       content="macOS와 Windows용 데스크톱 유틸리티 Typomm과 SnagMedia 다운로드 허브입니다."
     />
     <title>ToolsInbox — 데스크톱 유틸리티 모음</title>
     <link rel="icon" type="image/png" href="./typomm/icon.png" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./coral-theme.css" />
     <style>
-      :root {
-        --bg: #faf9f6;
-        --bg-subtle: #f2f0eb;
-        --ink: #181816;
-        --ink-2: #4f4e49;
-        --muted: #78766f;
-        --rule: #e2dfd7;
-        --rule-strong: #c8c4b9;
-        --link: #1c4ed8;
-        --btn-bg: #181816;
-        --btn-ink: #faf9f6;
-        --btn-hover: #33322e;
-        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
-          "Segoe UI", Roboto, sans-serif;
-        color-scheme: light dark;
+      .hub-hero {
+        padding: 64px 0 56px;
       }
 
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #121210;
-          --bg-subtle: #1b1b18;
-          --ink: #eeece6;
-          --ink-2: #b4b1a8;
-          --muted: #848179;
-          --rule: #282824;
-          --rule-strong: #3d3c36;
-          --link: #7aa2ff;
-          --btn-bg: #eeece6;
-          --btn-ink: #121210;
-          --btn-hover: #d7d4cc;
-        }
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        overflow-x: clip;
-        background-color: var(--bg);
-        color: var(--ink);
-        font-family: var(--sans);
-        font-size: 16px;
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      :where(a, button):focus-visible {
-        outline: 2px solid var(--link);
-        outline-offset: 3px;
-      }
-
-      .wrap {
-        width: 100%;
-        max-width: 920px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      /* Header */
-      .topbar {
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .topbar-inner {
-        display: flex;
+      .hub-hero__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 48px;
         align-items: center;
-        justify-content: space-between;
-        height: 60px;
+      }
+
+      .hub-hero__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--color-coral-ink);
+        letter-spacing: 0.02em;
+      }
+
+      .hub-hero__title {
+        margin: 0 0 16px;
+        font-size: clamp(2.1rem, 4vw, 3.25rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+      }
+
+      .hub-hero__lead {
+        margin: 0 0 28px;
+        font-size: 17px;
+        color: var(--color-ink-2);
+        max-width: 48ch;
+      }
+
+      .hub-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* Desk Stationery Stack */
+      .desk-stack {
+        position: relative;
+        display: grid;
         gap: 16px;
       }
 
-      .site-name {
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-        text-decoration: none;
-      }
-
-      .topnav {
+      .desk-folio {
         display: flex;
         align-items: center;
-        gap: 20px;
-      }
-
-      .topnav a {
-        font-size: 14px;
-        color: var(--ink-2);
+        gap: 16px;
+        padding: 18px 20px;
         text-decoration: none;
+        color: inherit;
+        transition: transform var(--dur-short) var(--ease-out);
       }
 
-      .topnav a:hover {
-        color: var(--ink);
-        text-decoration: underline;
-        text-underline-offset: 4px;
+      .desk-folio:hover {
+        transform: translateY(-2px);
       }
 
-      /* Intro */
-      .intro {
-        padding: 56px 0 40px;
-        border-bottom: 1px solid var(--rule);
+      .desk-folio--tilted {
+        transform: rotate(-0.8deg);
       }
 
-      .intro h1 {
-        margin: 0 0 12px;
-        font-size: clamp(28px, 4vw, 38px);
-        font-weight: 700;
-        line-height: 1.2;
-        letter-spacing: -0.03em;
+      .desk-folio--tilted:hover {
+        transform: rotate(0deg) translateY(-2px);
       }
 
-      .intro p {
-        margin: 0;
+      .desk-folio__icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        flex-shrink: 0;
+        box-shadow: var(--edge-stock);
+      }
+
+      .desk-folio__body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .desk-folio__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .desk-folio__name {
         font-size: 16px;
-        color: var(--ink-2);
-        max-width: 56ch;
+        font-weight: 600;
+        letter-spacing: -0.02em;
       }
 
-      /* App Directory List */
+      .desk-folio__meta {
+        margin: 3px 0 0;
+        font-size: 13px;
+        color: var(--color-muted);
+      }
+
+      /* Directory */
       .directory {
-        padding: 8px 0 16px;
+        padding: 56px 0;
+      }
+
+      .directory__head {
+        margin-bottom: 24px;
+      }
+
+      .directory__head h2 {
+        margin: 0 0 4px;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+
+      .directory__head p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--color-muted);
+      }
+
+      .directory__list {
+        display: grid;
+        gap: 18px;
       }
 
       .app-entry {
         display: grid;
-        grid-template-columns: 72px minmax(0, 1fr) auto;
-        gap: 24px;
-        align-items: start;
-        padding: 36px 0;
-        border-bottom: 1px solid var(--rule);
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        gap: 22px;
+        align-items: center;
       }
 
       .app-icon {
         width: 64px;
         height: 64px;
         border-radius: 14px;
-        border: 1px solid var(--rule);
-        display: block;
-      }
-
-      .app-body {
-        min-width: 0;
+        box-shadow: var(--edge-stock);
       }
 
       .app-title-row {
         display: flex;
-        align-items: baseline;
-        gap: 12px;
+        align-items: center;
+        gap: 10px;
         flex-wrap: wrap;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
       }
 
       .app-title {
         margin: 0;
-        font-size: 22px;
-        font-weight: 700;
+        font-size: 20px;
+        font-weight: 600;
         letter-spacing: -0.02em;
-        line-height: 1.2;
       }
 
       .app-title a {
@@ -183,121 +189,55 @@
 
       .app-title a:hover {
         text-decoration: underline;
+        text-decoration-color: var(--color-coral);
         text-underline-offset: 4px;
       }
 
-      .app-ver {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--muted);
-        font-variant-numeric: tabular-nums;
-      }
-
       .app-desc {
-        margin: 0 0 14px;
-        color: var(--ink-2);
-        font-size: 15.5px;
+        margin: 0 0 10px;
+        font-size: 14.5px;
+        color: var(--color-ink-2);
         max-width: 58ch;
       }
 
       .app-specs {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 20px;
+        gap: 8px;
+        list-style: none;
         margin: 0;
         padding: 0;
-        list-style: none;
-        font-size: 13.5px;
-        color: var(--muted);
       }
 
-      .app-specs li {
-        font-family: var(--mono);
+      /* Notes Band */
+      .notes-band {
+        padding: 48px 0;
+        border-top: 1px solid var(--color-rule);
       }
 
-      .app-action {
-        padding-top: 4px;
-      }
-
-      .btn {
-        display: inline-block;
-        padding: 10px 18px;
-        background-color: var(--btn-bg);
-        color: var(--btn-ink);
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-        border-radius: 6px;
-        white-space: nowrap;
-        transition: background-color 120ms ease;
-      }
-
-      .btn:hover {
-        background-color: var(--btn-hover);
-      }
-
-      /* Notes */
-      .notes {
+      .notes-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 32px;
-        padding: 36px 0 48px;
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .note-block h2 {
-        margin: 0 0 8px;
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-      }
-
-      .note-block p {
-        margin: 0;
-        font-size: 14px;
-        color: var(--ink-2);
-      }
-
-      .note-block code {
-        font-family: var(--mono);
-        font-size: 12.5px;
-        padding: 1px 5px;
-        background: var(--bg-subtle);
-        border: 1px solid var(--rule);
-        border-radius: 4px;
-      }
-
-      /* Footer */
-      .foot {
-        padding: 28px 0 48px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-        font-size: 13.5px;
-        color: var(--muted);
-      }
-
-      .foot-links {
-        display: flex;
         gap: 20px;
       }
 
-      .foot-links a {
-        color: var(--muted);
-        text-decoration: none;
+      .note-card h3 {
+        margin: 0 0 8px;
+        font-size: 15.5px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
       }
 
-      .foot-links a:hover {
-        color: var(--ink);
-        text-decoration: underline;
-        text-underline-offset: 4px;
+      .note-card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--color-ink-2);
       }
 
-      @media (max-width: 700px) {
-        .intro {
-          padding: 40px 0 32px;
+      @media (max-width: 840px) {
+        .hub-hero__grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
         }
         .app-entry {
           grid-template-columns: 56px minmax(0, 1fr);
@@ -309,109 +249,148 @@
         }
         .app-action {
           grid-column: 2;
-          padding-top: 4px;
         }
-        .notes {
+        .notes-grid {
           grid-template-columns: minmax(0, 1fr);
-          gap: 24px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .btn {
-          transition: none;
         }
       }
     </style>
   </head>
   <body>
-    <header class="topbar">
-      <div class="wrap topbar-inner">
-        <a class="site-name" href="./">ToolsInbox</a>
-        <nav class="topnav" aria-label="앱 목록">
-          <a href="./typomm/">Typomm</a>
-          <a href="./snagmedia/">SnagMedia</a>
+    <header class="site">
+      <div class="container site__in">
+        <a class="wordmark" href="./">
+          <span class="wordmark__dot" aria-hidden="true"></span>
+          <span>ToolsInbox</span>
+        </a>
+        <nav class="site__nav" aria-label="앱 목록">
+          <a class="site__link" href="./typomm/">Typomm</a>
+          <a class="site__link" href="./snagmedia/">SnagMedia</a>
+          <a class="btn btn--card btn--sm" href="#directory">다운로드</a>
         </nav>
       </div>
     </header>
 
-    <main class="wrap">
-      <section class="intro">
-        <h1>macOS와 Windows를 위한 데스크톱 도구</h1>
-        <p>
-          문서 편집과 미디어 작업에 필요한 기능을 군더더기 없이 담은 작은 앱들을 배포합니다.
-        </p>
-      </section>
-
-      <section class="directory" aria-label="배포 중인 애플리케이션">
-        <article class="app-entry">
-          <img class="app-icon" src="./typomm/icon.png" alt="Typomm 아이콘" width="64" height="64" />
-          <div class="app-body">
-            <div class="app-title-row">
-              <h2 class="app-title"><a href="./typomm/">Typomm</a></h2>
-              <span class="app-ver" id="typomm-ver">v0.2.41</span>
-            </div>
-            <p class="app-desc">
-              로컬 마크다운 문서를 지연 없이 열고 실시간으로 편집하는 초경량 마크다운 에디터입니다.
-              WYSIWYG 미리보기와 소스 코드 편집을 한 창에서 빠르게 전환할 수 있습니다.
+    <main>
+      <section class="desk-band hub-hero">
+        <div class="container hub-hero__grid">
+          <div>
+            <span class="hub-hero__eyebrow">DESK UTILITIES · MACOS &amp; WINDOWS</span>
+            <h1 class="hub-hero__title">꼭 필요한 도구만,<br />군더더기 없이.</h1>
+            <p class="hub-hero__lead">
+              문서 편집을 위한 초경량 마크다운 에디터 Typomm과 웹 미디어 탐색·캡쳐·편집을 하나로 담은 SnagMedia를 배포합니다.
             </p>
-            <ul class="app-specs">
-              <li>macOS Apple Silicon (.dmg)</li>
-              <li>Windows 64-bit (.exe, .msi)</li>
-            </ul>
-          </div>
-          <div class="app-action">
-            <a class="btn" href="./typomm/">다운로드 페이지</a>
-          </div>
-        </article>
-
-        <article class="app-entry">
-          <img class="app-icon" src="./snagmedia/icon.png" alt="SnagMedia 아이콘" width="64" height="64" />
-          <div class="app-body">
-            <div class="app-title-row">
-              <h2 class="app-title"><a href="./snagmedia/">SnagMedia</a></h2>
-              <span class="app-ver" id="snagmedia-ver">v0.1.0</span>
+            <div class="hub-actions">
+              <a class="btn btn--ink" href="./snagmedia/">SnagMedia 받기</a>
+              <a class="btn btn--card" href="./typomm/">Typomm 받기</a>
             </div>
-            <p class="app-desc">
-              내장 웹 브라우저, 자동 소리 감지 녹음, 오디오·비디오 편집 기능을 하나로 묶은 미디어 유틸리티입니다.
-              ffmpeg와 yt-dlp가 기본 포함되어 별도 도구 설치 없이 바로 사용할 수 있습니다.
-            </p>
-            <ul class="app-specs">
-              <li>macOS Apple Silicon (.dmg)</li>
-              <li>Windows 64-bit (설치형, 포터블)</li>
-            </ul>
           </div>
-          <div class="app-action">
-            <a class="btn" href="./snagmedia/">다운로드 페이지</a>
-          </div>
-        </article>
-      </section>
 
-      <section class="notes" aria-label="공통 설치 안내">
-        <div class="note-block">
-          <h2>macOS 설치 참고</h2>
-          <p>
-            각 앱 페이지에서 DMG 이미지를 직접 내려받거나, 터미널 <code>install.sh</code> 스크립트를 통해
-            <code>/Applications</code> 설치 및 Gatekeeper 격리 해제를 한 번에 진행할 수 있습니다.
-          </p>
-        </div>
-        <div class="note-block">
-          <h2>Windows 설치 참고</h2>
-          <p>
-            64-bit 설치 파일 실행 시 SmartScreen 보호 창이 표시되면 추가 정보를 선택한 뒤 실행하면
-            설치가 정상적으로 진행됩니다.
-          </p>
+          <div class="desk-stack" aria-label="주요 앱 미리보기">
+            <a class="stock-card desk-folio desk-folio--tilted" href="./typomm/">
+              <img class="desk-folio__icon" src="./typomm/icon.png" alt="Typomm 아이콘" width="52" height="52" />
+              <div class="desk-folio__body">
+                <div class="desk-folio__top">
+                  <span class="desk-folio__name">Typomm</span>
+                  <span class="stamp" id="hero-typomm-ver">v0.2.41</span>
+                </div>
+                <p class="desk-folio__meta">실시간 WYSIWYG 마크다운 에디터 · Tauri v2</p>
+              </div>
+            </a>
+
+            <a class="stock-card desk-folio" href="./snagmedia/">
+              <img class="desk-folio__icon" src="./snagmedia/icon.png" alt="SnagMedia 아이콘" width="52" height="52" />
+              <div class="desk-folio__body">
+                <div class="desk-folio__top">
+                  <span class="desk-folio__name">SnagMedia</span>
+                  <span class="stamp" id="hero-snagmedia-ver">v0.1.7</span>
+                </div>
+                <p class="desk-folio__meta">내장 브라우저 · 화면 캡쳐 · 오디오/이미지 편집기</p>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
 
-      <footer class="foot">
-        <span>ToolsInbox</span>
-        <div class="foot-links">
+      <section class="container directory" id="directory" aria-label="배포 중인 애플리케이션">
+        <div class="directory__head">
+          <h2>배포 중인 애플리케이션</h2>
+          <p>macOS Apple Silicon 및 Windows 64-bit 설치 패키지를 제공합니다.</p>
+        </div>
+
+        <div class="directory__list">
+          <article class="stock-card app-entry">
+            <img class="app-icon" src="./typomm/icon.png" alt="Typomm 아이콘" width="64" height="64" />
+            <div class="app-body">
+              <div class="app-title-row">
+                <h3 class="app-title"><a href="./typomm/">Typomm</a></h3>
+                <span class="stamp" id="typomm-ver">v0.2.41</span>
+              </div>
+              <p class="app-desc">
+                로컬 마크다운 문서를 지연 없이 열고 실시간으로 편집하는 초경량 마크다운 에디터입니다.
+                WYSIWYG 미리보기와 소스 코드 편집을 한 창에서 빠르게 전환할 수 있습니다.
+              </p>
+              <ul class="app-specs">
+                <li class="tag">macOS Apple Silicon (.dmg)</li>
+                <li class="tag">Windows 64-bit (.exe, .msi)</li>
+              </ul>
+            </div>
+            <div class="app-action">
+              <a class="btn btn--ink" href="./typomm/">다운로드 페이지</a>
+            </div>
+          </article>
+
+          <article class="stock-card app-entry">
+            <img class="app-icon" src="./snagmedia/icon.png" alt="SnagMedia 아이콘" width="64" height="64" />
+            <div class="app-body">
+              <div class="app-title-row">
+                <h3 class="app-title"><a href="./snagmedia/">SnagMedia</a></h3>
+                <span class="stamp" id="snagmedia-ver">v0.1.7</span>
+              </div>
+              <p class="app-desc">
+                내장 웹 브라우저, 자동 소리 감지 녹음, 전체·영역 화면 캡쳐, 오디오·비디오·이미지 다중 탭 편집 기능을 하나로 묶은 미디어 유틸리티입니다.
+              </p>
+              <ul class="app-specs">
+                <li class="tag">macOS Apple Silicon (.dmg)</li>
+                <li class="tag">Windows 64-bit (설치형, 포터블)</li>
+              </ul>
+            </div>
+            <div class="app-action">
+              <a class="btn btn--ink" href="./snagmedia/">다운로드 페이지</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="desk-band notes-band" aria-label="공통 설치 안내">
+        <div class="container notes-grid">
+          <div class="stock-card note-card">
+            <h3>macOS 설치 참고</h3>
+            <p>
+              각 앱 페이지에서 DMG 이미지를 직접 내려받거나, 터미널 <code>install.sh</code> 스크립트를 통해
+              <code>/Applications</code> 설치 및 Gatekeeper 격리 해제를 한 번에 진행할 수 있습니다.
+            </p>
+          </div>
+          <div class="stock-card note-card">
+            <h3>Windows 설치 참고</h3>
+            <p>
+              64-bit 설치 파일 실행 시 SmartScreen 보호 창이 표시되면 <strong>추가 정보 → 실행</strong>을 선택하면
+              설치가 정상적으로 진행됩니다.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="container foot__in">
+        <span>ToolsInbox · Desktop Utilities</span>
+        <div class="foot__links">
           <a href="./typomm/">Typomm</a>
           <a href="./snagmedia/">SnagMedia</a>
         </div>
-      </footer>
-    </main>
+      </div>
+    </footer>
 
     <script>
       (function () {
@@ -421,15 +400,26 @@
           })
           .then(function (data) {
             if (data && data.version) {
-              document.getElementById("typomm-ver").textContent = "v" + data.version.replace(/^v/i, "");
+              var v = "v" + data.version.replace(/^v/i, "");
+              document.getElementById("typomm-ver").textContent = v;
+              document.getElementById("hero-typomm-ver").textContent = v;
             }
           })
           .catch(function () {});
 
-        fetch("https://api.github.com/repos/toolsinbox/SnagMedia/releases/latest")
+        fetch("https://api.github.com/repos/toolsinbox/toolsinbox.github.io/releases?per_page=10")
           .then(function (r) {
-            if (!r.ok) throw new Error("404");
+            if (!r.ok) throw new Error("HTTP " + r.status);
             return r.json();
+          })
+          .then(function (list) {
+            var found = Array.isArray(list)
+              ? list.find(function (item) {
+                  return item && typeof item.tag_name === "string" && item.tag_name.indexOf("snagmedia-v") === 0 && !item.draft && !item.prerelease;
+                })
+              : null;
+            if (!found) throw new Error("Not found");
+            return found;
           })
           .catch(function () {
             return fetch("https://api.github.com/repos/imredcat/SnagMedia/releases/latest").then(function (r) {
@@ -438,7 +428,9 @@
           })
           .then(function (rel) {
             if (rel && rel.tag_name) {
-              document.getElementById("snagmedia-ver").textContent = rel.tag_name;
+              var clean = rel.tag_name.replace(/^snagmedia-/, "");
+              document.getElementById("snagmedia-ver").textContent = clean;
+              document.getElementById("hero-snagmedia-ver").textContent = clean;
             }
           })
           .catch(function () {});

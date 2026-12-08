@@ -48,9 +48,34 @@ body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-stock);
+  background: var(--color-board);
+  color: var(--color-board-type);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
 }
 
 :where(a, button):focus-visible {
@@ -128,14 +153,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
   border: 0;
   border-radius: var(--radius-stock);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
-  white-space: nowrap;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
@@ -436,5 +461,12 @@ code {
 @media (prefers-reduced-motion: reduce) {
   .btn {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .stock-card,
+  .btn {
+    border: 1px solid ButtonBorder;
   }
 }

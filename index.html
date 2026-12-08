@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="text-scale" content="scale" />
     <meta name="color-scheme" content="light" />
     <meta
       name="description"
@@ -23,60 +24,62 @@
     <link rel="stylesheet" href="./coral-theme.css" />
     <style>
       .hub-hero {
-        padding: 64px 0 56px;
+        padding: 4rem 0 3.5rem;
       }
 
       .hub-hero__grid {
         display: grid;
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        gap: 48px;
+        gap: 3rem;
         align-items: center;
       }
 
       .hub-hero__eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 14px;
+        gap: 0.5rem;
+        margin-bottom: 0.875rem;
         font-family: var(--font-mono);
-        font-size: 12px;
+        font-size: 0.75rem;
         color: var(--color-coral-ink);
         letter-spacing: 0.02em;
       }
 
       .hub-hero__title {
-        margin: 0 0 16px;
-        font-size: clamp(2.1rem, 4vw, 3.25rem);
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
         font-weight: 600;
         letter-spacing: -0.03em;
         line-height: 1.12;
+        text-wrap: balance;
       }
 
       .hub-hero__lead {
-        margin: 0 0 28px;
-        font-size: 17px;
+        margin: 0 0 1.75rem;
+        font-size: 1.0625rem;
         color: var(--color-ink-2);
         max-width: 48ch;
+        text-wrap: pretty;
       }
 
       .hub-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 0.75rem;
       }
 
       /* Desk Stationery Stack */
       .desk-stack {
         position: relative;
         display: grid;
-        gap: 16px;
+        gap: 1rem;
       }
 
       .desk-folio {
         display: flex;
         align-items: center;
-        gap: 16px;
-        padding: 18px 20px;
+        gap: 1rem;
+        padding: 1.125rem 1.25rem;
         text-decoration: none;
         color: inherit;
         transition: transform var(--dur-short) var(--ease-out);
@@ -86,12 +89,21 @@
         transform: translateY(-2px);
       }
 
+      .desk-folio:active {
+        transform: translateY(1px);
+        transition-duration: var(--dur-micro);
+      }
+
       .desk-folio--tilted {
         transform: rotate(-0.8deg);
       }
 
       .desk-folio--tilted:hover {
         transform: rotate(0deg) translateY(-2px);
+      }
+
+      .desk-folio--tilted:active {
+        transform: rotate(0deg) translateY(1px);
       }
 
       .desk-folio__icon {
@@ -111,52 +123,54 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 0.5rem;
       }
 
       .desk-folio__name {
-        font-size: 16px;
+        font-size: 1rem;
         font-weight: 600;
         letter-spacing: -0.02em;
       }
 
       .desk-folio__meta {
-        margin: 3px 0 0;
-        font-size: 13px;
+        margin: 0.1875rem 0 0;
+        font-size: 0.8125rem;
         color: var(--color-muted);
       }
 
       /* Directory */
       .directory {
-        padding: 56px 0;
+        padding: 3.5rem 0;
       }
 
       .directory__head {
-        margin-bottom: 24px;
+        margin-bottom: 1.5rem;
       }
 
       .directory__head h2 {
-        margin: 0 0 4px;
-        font-size: 24px;
+        margin: 0 0 0.25rem;
+        font-size: 1.5rem;
         font-weight: 600;
         letter-spacing: -0.025em;
+        text-wrap: balance;
       }
 
       .directory__head p {
         margin: 0;
-        font-size: 14.5px;
+        font-size: 0.90625rem;
         color: var(--color-muted);
+        text-wrap: pretty;
       }
 
       .directory__list {
         display: grid;
-        gap: 18px;
+        gap: 1.125rem;
       }
 
       .app-entry {
         display: grid;
         grid-template-columns: 64px minmax(0, 1fr) auto;
-        gap: 22px;
+        gap: 1.375rem;
         align-items: center;
       }
 
@@ -170,16 +184,17 @@
       .app-title-row {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 0.625rem;
         flex-wrap: wrap;
-        margin-bottom: 6px;
+        margin-bottom: 0.375rem;
       }
 
       .app-title {
         margin: 0;
-        font-size: 20px;
+        font-size: 1.25rem;
         font-weight: 600;
         letter-spacing: -0.02em;
+        text-wrap: balance;
       }
 
       .app-title a {
@@ -194,16 +209,17 @@
       }
 
       .app-desc {
-        margin: 0 0 10px;
-        font-size: 14.5px;
+        margin: 0 0 0.625rem;
+        font-size: 0.90625rem;
         color: var(--color-ink-2);
         max-width: 58ch;
+        text-wrap: pretty;
       }
 
       .app-specs {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 0.5rem;
         list-style: none;
         margin: 0;
         padding: 0;
@@ -211,37 +227,39 @@
 
       /* Notes Band */
       .notes-band {
-        padding: 48px 0;
+        padding: 3rem 0;
         border-top: 1px solid var(--color-rule);
       }
 
       .notes-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+        gap: 1.25rem;
       }
 
       .note-card h3 {
-        margin: 0 0 8px;
-        font-size: 15.5px;
+        margin: 0 0 0.5rem;
+        font-size: 0.96875rem;
         font-weight: 600;
         letter-spacing: -0.015em;
+        text-wrap: balance;
       }
 
       .note-card p {
         margin: 0;
-        font-size: 14px;
+        font-size: 0.875rem;
         color: var(--color-ink-2);
+        text-wrap: pretty;
       }
 
-      @media (max-width: 840px) {
+      @media (max-width: 52.5em) {
         .hub-hero__grid {
           grid-template-columns: minmax(0, 1fr);
-          gap: 32px;
+          gap: 2rem;
         }
         .app-entry {
           grid-template-columns: 56px minmax(0, 1fr);
-          gap: 16px;
+          gap: 1rem;
         }
         .app-icon {
           width: 56px;
@@ -254,9 +272,24 @@
           grid-template-columns: minmax(0, 1fr);
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .desk-folio,
+        .desk-folio--tilted {
+          transition: none;
+          transform: none;
+        }
+        .desk-folio:hover,
+        .desk-folio--tilted:hover,
+        .desk-folio:active,
+        .desk-folio--tilted:active {
+          transform: none;
+        }
+      }
     </style>
   </head>
   <body>
+    <a class="skip-link visually-hidden" href="#main-content">본문으로 건너뛰기</a>
     <header class="site">
       <div class="container site__in">
         <a class="wordmark" href="./">
@@ -276,7 +309,7 @@
         <div class="container hub-hero__grid">
           <div>
             <span class="hub-hero__eyebrow">DESK UTILITIES · MACOS &amp; WINDOWS</span>
-            <h1 class="hub-hero__title">꼭 필요한 도구만,<br />군더더기 없이.</h1>
+            <h1 class="hub-hero__title" id="main-content" tabindex="-1">꼭 필요한 도구만,<br />군더더기 없이.</h1>
             <p class="hub-hero__lead">
               문서 편집을 위한 초경량 마크다운 에디터 Typomm과 웹 미디어 탐색·캡쳐·편집을 하나로 담은 SnagMedia를 배포합니다.
             </p>
@@ -286,9 +319,9 @@
             </div>
           </div>
 
-          <div class="desk-stack" aria-label="주요 앱 미리보기">
+          <div class="desk-stack">
             <a class="stock-card desk-folio desk-folio--tilted" href="./typomm/">
-              <img class="desk-folio__icon" src="./typomm/icon.png" alt="Typomm 아이콘" width="52" height="52" />
+              <img class="desk-folio__icon" src="./typomm/icon.png" alt="" width="52" height="52" />
               <div class="desk-folio__body">
                 <div class="desk-folio__top">
                   <span class="desk-folio__name">Typomm</span>
@@ -299,7 +332,7 @@
             </a>
 
             <a class="stock-card desk-folio" href="./snagmedia/">
-              <img class="desk-folio__icon" src="./snagmedia/icon.png" alt="SnagMedia 아이콘" width="52" height="52" />
+              <img class="desk-folio__icon" src="./snagmedia/icon.png" alt="" width="52" height="52" />
               <div class="desk-folio__body">
                 <div class="desk-folio__top">
                   <span class="desk-folio__name">SnagMedia</span>
@@ -312,7 +345,7 @@
         </div>
       </section>
 
-      <section class="container directory" id="directory" aria-label="배포 중인 애플리케이션">
+      <section class="container directory" id="directory">
         <div class="directory__head">
           <h2>배포 중인 애플리케이션</h2>
           <p>macOS Apple Silicon 및 Windows 64-bit 설치 패키지를 제공합니다.</p>
@@ -320,7 +353,7 @@
 
         <div class="directory__list">
           <article class="stock-card app-entry">
-            <img class="app-icon" src="./typomm/icon.png" alt="Typomm 아이콘" width="64" height="64" />
+            <img class="app-icon" src="./typomm/icon.png" alt="" width="64" height="64" />
             <div class="app-body">
               <div class="app-title-row">
                 <h3 class="app-title"><a href="./typomm/">Typomm</a></h3>
@@ -336,12 +369,12 @@
               </ul>
             </div>
             <div class="app-action">
-              <a class="btn btn--ink" href="./typomm/">다운로드 페이지</a>
+              <a class="btn btn--ink" href="./typomm/">다운로드 페이지<span class="visually-hidden"> (Typomm)</span></a>
             </div>
           </article>
 
           <article class="stock-card app-entry">
-            <img class="app-icon" src="./snagmedia/icon.png" alt="SnagMedia 아이콘" width="64" height="64" />
+            <img class="app-icon" src="./snagmedia/icon.png" alt="" width="64" height="64" />
             <div class="app-body">
               <div class="app-title-row">
                 <h3 class="app-title"><a href="./snagmedia/">SnagMedia</a></h3>
@@ -356,13 +389,13 @@
               </ul>
             </div>
             <div class="app-action">
-              <a class="btn btn--ink" href="./snagmedia/">다운로드 페이지</a>
+              <a class="btn btn--ink" href="./snagmedia/">다운로드 페이지<span class="visually-hidden"> (SnagMedia)</span></a>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="desk-band notes-band" aria-label="공통 설치 안내">
+      <section class="desk-band notes-band">
         <div class="container notes-grid">
           <div class="stock-card note-card">
             <h3>macOS 설치 참고</h3>

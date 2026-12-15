@@ -1,27 +1,27 @@
 {
-  "version": "0.2.42",
+  "version": "0.2.43",
   "notes": "Typomm macOS (.dmg) & Windows (.msi, .exe) Release",
-  "pub_date": "2026-12-12T03:35:08.207Z",
+  "pub_date": "2026-12-15T06:39:10.946Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0pkbEczYmlLZktNWm1Bd0RaVE9VK1orNU9uOWFMMUNYV3JmWkNJdUM5cW51RytweE9EZXlqd0s2VURYMkg3MHZvMXM5Q1FFdldqL3JsaTFaOG1MUUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDQ2MDk1CWZpbGU6VHlwb21tLmFwcC50YXIuZ3oJdmVyc2lvbjowLjIuNDIKWkZEVlltSFJtVjNMSit1RE9DbFZSQkFFUkVjRytsMkx4anNMdkxCQ3RwZU5qRWZyVy9XWjBJaSs2YkNBVk5jbmxmN3k4Q2Q5cmM3cittSmxnK2F1RGc9PQo=",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0tuSDNNUldqZWxPQjZGdDAwdGxqQ1I0VGZqNXBvczcwTEVHa2QxTUJqTjVWVno2YXJLL2wzRC9OKy9zb2tPTGpadnhWVkNoVU8rRW9zeU5HT2tTaVFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzE2MzI4CWZpbGU6VHlwb21tLmFwcC50YXIuZ3oJdmVyc2lvbjowLjIuNDMKK1NybXNpZ3hyendtdmxXenNJTDJxOHBjMytvQjVFbTl1Qk1SMkw3clpvaWZqWWxxNW9XYzlpVVR0SnFuckhmaklJVnAyYXVtWFpIalFFU0JEdUZpQXc9PQo=",
       "url": "https://toolsinbox.github.io/typomm/downloads/Typomm_aarch64.app.tar.gz"
     },
     "darwin-aarch64-app": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0pkbEczYmlLZktNWm1Bd0RaVE9VK1orNU9uOWFMMUNYV3JmWkNJdUM5cW51RytweE9EZXlqd0s2VURYMkg3MHZvMXM5Q1FFdldqL3JsaTFaOG1MUUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDQ2MDk1CWZpbGU6VHlwb21tLmFwcC50YXIuZ3oJdmVyc2lvbjowLjIuNDIKWkZEVlltSFJtVjNMSit1RE9DbFZSQkFFUkVjRytsMkx4anNMdkxCQ3RwZU5qRWZyVy9XWjBJaSs2YkNBVk5jbmxmN3k4Q2Q5cmM3cittSmxnK2F1RGc9PQo=",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0tuSDNNUldqZWxPQjZGdDAwdGxqQ1I0VGZqNXBvczcwTEVHa2QxTUJqTjVWVno2YXJLL2wzRC9OKy9zb2tPTGpadnhWVkNoVU8rRW9zeU5HT2tTaVFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzE2MzI4CWZpbGU6VHlwb21tLmFwcC50YXIuZ3oJdmVyc2lvbjowLjIuNDMKK1NybXNpZ3hyendtdmxXenNJTDJxOHBjMytvQjVFbTl1Qk1SMkw3clpvaWZqWWxxNW9XYzlpVVR0SnFuckhmaklJVnAyYXVtWFpIalFFU0JEdUZpQXc9PQo=",
       "url": "https://toolsinbox.github.io/typomm/downloads/Typomm_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0xIV1lMQkRNTlMrTGRqcWRJYTBqVkZQV0NDRGlvZnEreDdYVGwvSnJPUktoQWJNT3JqQnBZSXpVcVQwVzVrN2cvNSt3aStrM245OFpqc3FTSURFVEFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDQ2NTAyCWZpbGU6VHlwb21tXzAuMi40Ml94NjRfZW4tVVMubXNpCXZlcnNpb246MC4yLjQyCkorYnVTVXFpVXhiYnlEMEkrTmgrMEpsemhKaElVbUZkc2FxS0dqV2xaQWNtYytNVS9FUVlSYXdsQndqOUJaZDQwQ2lBWGovWkZua2tTdzd0b2h5QkFnPT0K",
-      "url": "https://toolsinbox.github.io/typomm/downloads/Typomm_0.2.42_x64_en-US.msi"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K05CK3pqcHplY3FZTWVRUEtIVXl5aFVHa2Z4aXpNclVHREhpSkZGL3JpUVg4ZUlyL0VUK3hMcG9uaERrN1p1eWU1ekNPUXRCZkhwaTZoc1BXc1lVWEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzE2NzQ1CWZpbGU6VHlwb21tXzAuMi40M194NjRfZW4tVVMubXNpCXZlcnNpb246MC4yLjQzCkNmMkdaRUFnWU94YnZIeTF1QzJSZVUxMWZwcEQycmlJTlRzcjJjRzZEWmZkejJHRHA5UUFzUEZTTDVscmN2bW9BWXlTYUV0WjY2RW9vQURSMkZpbURnPT0K",
+      "url": "https://toolsinbox.github.io/typomm/downloads/Typomm_0.2.43_x64_en-US.msi"
     },
     "windows-x86_64-msi": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0xIV1lMQkRNTlMrTGRqcWRJYTBqVkZQV0NDRGlvZnEreDdYVGwvSnJPUktoQWJNT3JqQnBZSXpVcVQwVzVrN2cvNSt3aStrM245OFpqc3FTSURFVEFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDQ2NTAyCWZpbGU6VHlwb21tXzAuMi40Ml94NjRfZW4tVVMubXNpCXZlcnNpb246MC4yLjQyCkorYnVTVXFpVXhiYnlEMEkrTmgrMEpsemhKaElVbUZkc2FxS0dqV2xaQWNtYytNVS9FUVlSYXdsQndqOUJaZDQwQ2lBWGovWkZua2tTdzd0b2h5QkFnPT0K",
-      "url": "https://toolsinbox.github.io/typomm/downloads/Typomm_0.2.42_x64_en-US.msi"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K05CK3pqcHplY3FZTWVRUEtIVXl5aFVHa2Z4aXpNclVHREhpSkZGL3JpUVg4ZUlyL0VUK3hMcG9uaERrN1p1eWU1ekNPUXRCZkhwaTZoc1BXc1lVWEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzE2NzQ1CWZpbGU6VHlwb21tXzAuMi40M194NjRfZW4tVVMubXNpCXZlcnNpb246MC4yLjQzCkNmMkdaRUFnWU94YnZIeTF1QzJSZVUxMWZwcEQycmlJTlRzcjJjRzZEWmZkejJHRHA5UUFzUEZTTDVscmN2bW9BWXlTYUV0WjY2RW9vQURSMkZpbURnPT0K",
+      "url": "https://toolsinbox.github.io/typomm/downloads/Typomm_0.2.43_x64_en-US.msi"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0o4VnVSdnM0UE83SWNBVGtTN1AxcDRIMUpKVHoxd0dLM0I2TE9TYmYzQlc1bzFsY1RLT3ZZbUxISVI3YXFvbnFyQ2pVYmxSS0NxMjdHNDBmTm5xK0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDQ2NTAyCWZpbGU6VHlwb21tXzAuMi40Ml94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjQyCmljVWpDdWRidVVPcTF4a0lhVkhCaVhVbGQxdVhid1RWYnQ3djlJaUJKb3BOWE1pNHhuTEJoUkpKMkhuQVdtMlg4TDlUUysrOUpMSjE2OVBUTllvQUFnPT0K",
-      "url": "https://toolsinbox.github.io/typomm/downloads/Typomm_0.2.42_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZVp2dVFWNmd5K0VYWm1MUWN5bU43ZWdhK202UU0wcXFydjdtbjlENDNxOTZuVHVLRS9GMFR6Y3RYK05GS1RmOXcyZFB5aTA3NGVXOEEvOXFoQnFtYU9HVTU1WEROZFFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzE2NzQ1CWZpbGU6VHlwb21tXzAuMi40M194NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjQzCnp5NldLTlVJS3hyTW5Sa2llWCtRLy9KdzRYQ2FTT2xZY3M5R2xLaVlUUnVLU20wOGFkaEV6RDlPUzk2OVRnYVcwVkRjcWlXZmNhcHo5SzRVN0lhS0FRPT0K",
+      "url": "https://toolsinbox.github.io/typomm/downloads/Typomm_0.2.43_x64-setup.exe"
     }
   }
 }

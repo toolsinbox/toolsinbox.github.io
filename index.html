@@ -22,6 +22,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./coral-theme.css" />
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <style>
       .hub-hero {
         padding: 4rem 0 3.5rem;
@@ -479,6 +480,14 @@
               data-i18n-placeholder="fb.bodyPlaceholder"
             ></textarea>
           </div>
+
+          <div
+            class="cf-turnstile"
+            id="turnstile-widget"
+            data-sitekey="0x4AAAAAAHFSJGvnbU9_LZVs"
+            data-action="feedback"
+            data-theme="light"
+          ></div>
 
           <div class="feedback-actions">
             <p class="feedback-hint" data-i18n="fb.hint">제출 시 선택한 앱의 GitHub Issue 작성 페이지가 새 탭으로 열립니다.</p>

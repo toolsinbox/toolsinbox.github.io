@@ -53,6 +53,7 @@
       "fb.success": "접수가 완료되었습니다.",
       "fb.viewIssue": "등록된 Issue 보기",
       "fb.error": "접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+      "fb.captchaError": "봇 방지 확인을 완료한 뒤 다시 시도해 주세요.",
       "app.recommended": "권장",
       "app.portable": "무설치 실행",
       "app.winPortable": "Windows (포터블)",
@@ -109,6 +110,7 @@
       "fb.success": "Your feedback has been submitted.",
       "fb.viewIssue": "View Issue",
       "fb.error": "Failed to submit feedback. Please try again later.",
+      "fb.captchaError": "Please complete the bot verification check and try again.",
       "app.recommended": "Recommended",
       "app.portable": "Portable",
       "app.winPortable": "Windows (Portable)",
@@ -165,6 +167,7 @@
       "fb.success": "受付が完了しました。",
       "fb.viewIssue": "登録されたIssueを見る",
       "fb.error": "送信中にエラーが発生しました。しばらくしてから再度お試しください。",
+      "fb.captchaError": "ボット防止認証を完了してから再度お試しください。",
       "app.recommended": "推奨",
       "app.portable": "インストール不要",
       "app.winPortable": "Windows (ポータブル)",
@@ -221,6 +224,7 @@
       "fb.success": "提交成功。",
       "fb.viewIssue": "查看 Issue",
       "fb.error": "提交失败，请稍后重试。",
+      "fb.captchaError": "请先完成人机验证后再试。",
       "app.recommended": "推荐",
       "app.portable": "免安装便携版",
       "app.winPortable": "Windows (便携版)",
@@ -277,6 +281,7 @@
       "fb.success": "Tu comentario ha sido enviado.",
       "fb.viewIssue": "Ver Issue",
       "fb.error": "Error al enviar. Inténtalo de nuevo más tarde.",
+      "fb.captchaError": "Completa la verificación antibots e inténtalo de nuevo.",
       "app.recommended": "Recomendado",
       "app.portable": "Portátil",
       "app.winPortable": "Windows (Portátil)",
@@ -370,6 +375,16 @@
         "### Environment\n- Language: " + lang + "\n- User-Agent: `" + ua + "`\n";
 
       if (FEEDBACK_API_URL) {
+        var tokenInput = form.querySelector('input[name="cf-turnstile-response"]');
+        var turnstileToken = tokenInput ? tokenInput.value : "";
+        if (!turnstileToken) {
+          if (statusEl) {
+            statusEl.className = "feedback-status feedback-status--err is-visible";
+            statusEl.textContent = dict["fb.captchaError"];
+          }
+          return;
+        }
+
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = dict["fb.sending"];
@@ -386,7 +401,8 @@
             app: appKey,
             type: typeVal,
             title: fullTitle,
-            body: bodyText
+            body: bodyText,
+            turnstileToken: turnstileToken
           })
         })
           .then(function (res) {
@@ -419,6 +435,9 @@
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.textContent = dict["fb.submit"];
+            }
+            if (window.turnstile && typeof window.turnstile.reset === "function") {
+              window.turnstile.reset("#turnstile-widget");
             }
           });
         return;

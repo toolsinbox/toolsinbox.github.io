@@ -5,20 +5,74 @@ const REPOS = {
 
 const ALLOWED_LABELS = new Set(["bug", "enhancement", "feedback"]);
 const ALLOWED_ORIGIN = "https://toolsinbox.github.io";
+const EXPECTED_HOSTNAME = "toolsinbox.github.io";
+const EXPECTED_ACTION = "feedback";
+const RATE_LIMIT_WINDOW_SEC = 60;
+const RATE_LIMIT_MAX = 3;
 
-function corsHeaders(origin) {
-  const allow = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
+function corsHeaders() {
   return {
-    "Access-Control-Allow-Origin": allow,
+    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type"
   };
 }
 
+async function checkRateLimit(clientIp) {
+  const cache = caches.default;
+  const key = new Request(`https://rate-limit.internal/feedback/${encodeURIComponent(clientIp)}`);
+  const cached = await cache.match(key);
+  let count = 0;
+  if (cached) {
+    count = Number(await cached.text()) || 0;
+  }
+  if (count >= RATE_LIMIT_MAX) {
+    return false;
+  }
+  const nextRes = new Response(String(count + 1), {
+    headers: {
+      "Cache-Control": `public, max-age=${RATE_LIMIT_WINDOW_SEC}`
+    }
+  });
+  await cache.put(key, nextRes);
+  return true;
+}
+
+async function verifyTurnstile(secret, token, clientIp) {
+  if (typeof token !== "string" || token.length === 0 || token.length > 2048) {
+    return false;
+  }
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      signal: AbortSignal.timeout(10_000),
+      body: new URLSearchParams({
+        secret,
+        response: token,
+        remoteip: clientIp
+      })
+    });
+    if (!res.ok) return false;
+    const result = await res.json();
+    return (
+      result.success === true &&
+      result.action === EXPECTED_ACTION &&
+      result.hostname === EXPECTED_HOSTNAME
+    );
+  } catch {
+    return false;
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const headers = corsHeaders(origin);
+    const headers = corsHeaders();
+
+    if (origin !== ALLOWED_ORIGIN) {
+      return Response.json({ error: "Forbidden origin" }, { status: 403, headers });
+    }
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers });
@@ -28,8 +82,17 @@ export default {
       return Response.json({ error: "Method not allowed" }, { status: 405, headers });
     }
 
-    if (!env.GITHUB_TOKEN) {
-      return Response.json({ error: "Server token not configured" }, { status: 500, headers });
+    if (!env.GITHUB_TOKEN || !env.TURNSTILE_SECRET) {
+      return Response.json({ error: "Server secrets not configured" }, { status: 500, headers });
+    }
+
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const withinLimit = await checkRateLimit(clientIp);
+    if (!withinLimit) {
+      return Response.json(
+        { error: "Too many requests" },
+        { status: 429, headers: { ...headers, "Retry-After": String(RATE_LIMIT_WINDOW_SEC) } }
+      );
     }
 
     let payload;
@@ -37,6 +100,11 @@ export default {
       payload = await request.json();
     } catch {
       return Response.json({ error: "Invalid JSON" }, { status: 400, headers });
+    }
+
+    const turnstileOk = await verifyTurnstile(env.TURNSTILE_SECRET, payload.turnstileToken, clientIp);
+    if (!turnstileOk) {
+      return Response.json({ error: "Bot verification failed" }, { status: 403, headers });
     }
 
     const repo = REPOS[payload.app];

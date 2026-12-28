@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
-    <title>SnagMedia v0.1.11 — 다운로드</title>
+    <title>SnagMedia v0.1.13 — 다운로드</title>
     <link rel="icon" type="image/png" href="./icon.png" />
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -52,7 +52,7 @@
           />
           <h1 class="app-hero__title">SnagMedia</h1>
           <p class="app-hero__subtitle" data-i18n="snag.subtitle">내장 웹 브라우저 · 화면 캡쳐 · 자동 소리 감지 녹음 · 오디오/이미지 편집기</p>
-          <span class="stamp" id="version-badge">v0.1.11 · 2026-12-27</span>
+          <span class="stamp" id="version-badge">v0.1.13 · 2026-12-28</span>
         </div>
       </section>
 
@@ -65,12 +65,12 @@
                 <span class="tag tag--coral">Apple Silicon</span>
               </div>
               <p class="platform-meta">M1~M4 (arm64) · DMG 설치 이미지 (ffmpeg · yt-dlp · deno 내장)</p>
-              <span class="file-name" id="mac-dmg-name">SnagMedia-0.1.11-arm64.dmg</span>
+              <span class="file-name" id="mac-dmg-name">SnagMedia-0.1.13-arm64.dmg</span>
             </div>
             <a
               id="mac-dmg-btn"
               class="btn btn--ink"
-              href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.11/SnagMedia-0.1.11-arm64.dmg"
+              href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.13/SnagMedia-0.1.13-arm64.dmg"
               data-i18n="app.macBtn"
             >
               macOS 다운로드 (.dmg)
@@ -84,12 +84,12 @@
                 <span class="tag tag--coral" data-i18n="app.recommended">권장</span>
               </div>
               <p class="platform-meta">64-bit (x64) · ffmpeg · yt-dlp 내장 설치형</p>
-              <span class="file-name" id="win-setup-name">SnagMedia.Setup.0.1.11.exe</span>
+              <span class="file-name" id="win-setup-name">SnagMedia.Setup.0.1.13.exe</span>
             </div>
             <a
               id="win-setup-btn"
               class="btn btn--ink"
-              href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.11/SnagMedia.Setup.0.1.11.exe"
+              href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.13/SnagMedia.Setup.0.1.13.exe"
               data-i18n="app.winExeBtn"
             >
               Windows 다운로드 (.exe)
@@ -103,12 +103,12 @@
                 <span class="tag" data-i18n="app.portable">무설치 실행</span>
               </div>
               <p class="platform-meta">64-bit (x64) · 단일 실행 파일</p>
-              <span class="file-name" id="win-port-name">SnagMedia.0.1.11.exe</span>
+              <span class="file-name" id="win-port-name">SnagMedia.0.1.13.exe</span>
             </div>
             <a
               id="win-port-btn"
               class="btn btn--card"
-              href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.11/SnagMedia.0.1.11.exe"
+              href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.13/SnagMedia.0.1.13.exe"
               data-i18n="app.winPortBtn"
             >
               포터블 다운로드 (.exe)
@@ -132,8 +132,14 @@
         </section>
 
         <section class="stock-card">
-          <h2 class="section-title" data-i18n="snag.featuresTitle">v0.1.11 주요 기능</h2>
+          <h2 class="section-title" data-i18n="snag.featuresTitle">v0.1.13 주요 기능</h2>
           <ul class="changelog-list">
+            <li>
+              <strong>다국어(i18n) 전체 보완</strong>: 이미지 편집기, 오디오/동영상 편집기, 파일 선택 모달, 미디어 뷰어, 파일 탐색기 기본 폴더명까지 4개 언어(한국어·English·日本語·Español)를 모두 지원합니다.
+            </li>
+            <li>
+              <strong>파일 열기 창 검색 및 방향키 탐색</strong>: 편집기의 파일 선택 창에서 파일 이름 검색과 키보드 위/아래 방향키(↑/↓)·Enter 선택을 지원합니다.
+            </li>
             <li>
               <strong>이미지 편집기 고도화 &amp; Rust 필터 30종</strong>: 다중 레이어, 자동 선택(W)·선택/이동(V/M: 사각형·삼각형·원형·직선·자유선택)·지우개(E: 브러시/선택 지우기)·펜(B)·도형(U)·채우기(G)·텍스트 레이어(T)·자르기(C), RGBA 색상, 밝기·대비·채도·추상·선명도·톤 커브, Rust 엔진 사진 필터 30종 및 단축키를 지원합니다.
             </li>

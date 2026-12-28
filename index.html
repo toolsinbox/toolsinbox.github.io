@@ -411,6 +411,40 @@
         </div>
       </section>
 
+      <section class="container directory" style="padding-top: 0;" aria-labelledby="preview-heading">
+        <div class="directory__head">
+          <h2 id="preview-heading" data-i18n="gallery.title">실행 화면 미리보기</h2>
+        </div>
+        <div class="stock-card">
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./snagmedia/screenshots/4-browser.jpg" data-shot-alt="SnagMedia 내장 웹 브라우저">
+                <img src="./snagmedia/screenshots/4-browser.jpg" alt="SnagMedia 내장 웹 브라우저" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption">SnagMedia · <span data-i18n="snag.shot4">내장 웹 브라우저 — 미디어 자동 감지·요소 선택·화면 캡쳐</span></figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./snagmedia/screenshots/3-editor.jpg" data-shot-alt="SnagMedia 오디오/비디오 편집기">
+                <img src="./snagmedia/screenshots/3-editor.jpg" alt="SnagMedia 오디오/비디오 편집기" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption">SnagMedia · <span data-i18n="snag.shot3">오디오/비디오 편집기 — 파형 구간 자르기·페이드·피치·볼륨 조절</span></figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./typomm/screenshots/1-wysiwyg.jpg" data-shot-alt="Typomm WYSIWYG 편집">
+                <img src="./typomm/screenshots/1-wysiwyg.jpg" alt="Typomm WYSIWYG 편집" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption">Typomm · <span data-i18n="typo.shot1">WYSIWYG 편집 — 배경 이미지 위 몰입형 글쓰기 및 서식 툴바</span></figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./typomm/screenshots/2-settings.jpg" data-shot-alt="Typomm 테마·배경 설정">
+                <img src="./typomm/screenshots/2-settings.jpg" alt="Typomm 테마·배경 설정" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption">Typomm · <span data-i18n="typo.shot2">테마·배경 설정 — 컬러 테마 및 Unsplash 배경화면 선택</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section class="desk-band notes-band">
         <div class="container notes-grid">
           <div class="stock-card note-card">
@@ -506,6 +540,14 @@
         </div>
       </div>
     </footer>
+
+    <dialog class="shot-dialog" id="shot-dialog" aria-labelledby="shot-dialog-title">
+      <div class="shot-dialog__head">
+        <h3 class="shot-dialog__title" id="shot-dialog-title"></h3>
+        <button type="button" class="btn btn--card btn--sm" id="shot-dialog-close" data-i18n="gallery.close">닫기</button>
+      </div>
+      <img class="shot-dialog__img" id="shot-dialog-img" src="" alt="" />
+    </dialog>
 
     <script src="./i18n.js"></script>
 

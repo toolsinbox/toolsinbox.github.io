@@ -132,6 +132,36 @@
         </section>
 
         <section class="stock-card">
+          <h2 class="section-title" data-i18n="gallery.title">실행 화면 미리보기</h2>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./screenshots/1-wysiwyg.jpg" data-shot-alt="Typomm WYSIWYG 편집">
+                <img src="./screenshots/1-wysiwyg.jpg" alt="Typomm WYSIWYG 편집" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption" data-i18n="typo.shot1">WYSIWYG 편집 — 배경 이미지 위 몰입형 글쓰기 및 서식 툴바</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./screenshots/2-settings.jpg" data-shot-alt="Typomm 테마·배경 설정">
+                <img src="./screenshots/2-settings.jpg" alt="Typomm 테마·배경 설정" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption" data-i18n="typo.shot2">테마·배경 설정 — 컬러 테마 및 Unsplash 배경화면 선택</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./screenshots/3-source.jpg" data-shot-alt="Typomm 소스 코드 모드">
+                <img src="./screenshots/3-source.jpg" alt="Typomm 소스 코드 모드" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption" data-i18n="typo.shot3">소스 코드 모드 — 마크다운 원문 실시간 편집</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./screenshots/4-focus.jpg" data-shot-alt="Typomm 포커스 모드">
+                <img src="./screenshots/4-focus.jpg" alt="Typomm 포커스 모드" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption" data-i18n="typo.shot4">포커스 모드 — 현재 작성 중인 문장 강조</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="stock-card">
           <h2 class="section-title" data-i18n="typo.changelogTitle">v0.2.49 주요 변경 사항</h2>
           <ul class="changelog-list">
             <li>
@@ -170,6 +200,14 @@
         </div>
       </div>
     </footer>
+
+    <dialog class="shot-dialog" id="shot-dialog" aria-labelledby="shot-dialog-title">
+      <div class="shot-dialog__head">
+        <h3 class="shot-dialog__title" id="shot-dialog-title"></h3>
+        <button type="button" class="btn btn--card btn--sm" id="shot-dialog-close" data-i18n="gallery.close">닫기</button>
+      </div>
+      <img class="shot-dialog__img" id="shot-dialog-img" src="" alt="" />
+    </dialog>
 
     <script src="../i18n.js"></script>
 

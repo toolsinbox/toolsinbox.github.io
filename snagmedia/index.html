@@ -132,6 +132,36 @@
         </section>
 
         <section class="stock-card">
+          <h2 class="section-title" data-i18n="gallery.title">실행 화면 미리보기</h2>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./screenshots/1-explorer.png" data-shot-alt="SnagMedia 파일 탐색기">
+                <img src="./screenshots/1-explorer.png" alt="SnagMedia 파일 탐색기" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption" data-i18n="snag.shot1">파일 탐색기 — 로컬 미디어·이미지 목록 및 바로 편집</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./screenshots/2-downloads.png" data-shot-alt="SnagMedia URL 다운로드">
+                <img src="./screenshots/2-downloads.png" alt="SnagMedia URL 다운로드" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption" data-i18n="snag.shot2">URL 다운로드 — MP4·MP3 원클릭 추출 및 진행률 표시</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./screenshots/3-editor.jpg" data-shot-alt="SnagMedia 오디오/비디오 편집기">
+                <img src="./screenshots/3-editor.jpg" alt="SnagMedia 오디오/비디오 편집기" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption" data-i18n="snag.shot3">오디오/비디오 편집기 — 파형 구간 자르기·페이드·피치·볼륨 조절</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="shot-btn" data-shot-src="./screenshots/4-browser.jpg" data-shot-alt="SnagMedia 내장 웹 브라우저">
+                <img src="./screenshots/4-browser.jpg" alt="SnagMedia 내장 웹 브라우저" loading="lazy" />
+              </button>
+              <figcaption class="shot-caption" data-i18n="snag.shot4">내장 웹 브라우저 — 미디어 자동 감지·요소 선택·화면 캡쳐</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="stock-card">
           <h2 class="section-title" data-i18n="snag.featuresTitle">v0.1.13 주요 기능</h2>
           <ul class="changelog-list">
             <li>
@@ -203,6 +233,14 @@
         </div>
       </div>
     </footer>
+
+    <dialog class="shot-dialog" id="shot-dialog" aria-labelledby="shot-dialog-title">
+      <div class="shot-dialog__head">
+        <h3 class="shot-dialog__title" id="shot-dialog-title"></h3>
+        <button type="button" class="btn btn--card btn--sm" id="shot-dialog-close" data-i18n="gallery.close">닫기</button>
+      </div>
+      <img class="shot-dialog__img" id="shot-dialog-img" src="" alt="" />
+    </dialog>
 
     <script src="../i18n.js"></script>
 

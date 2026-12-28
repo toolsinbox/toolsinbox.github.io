@@ -69,7 +69,17 @@
       "typo.subtitle": "초고속·초경량 실시간 마크다운 에디터",
       "typo.changelogTitle": "v0.2.49 주요 변경 사항",
       "snag.subtitle": "내장 웹 브라우저 · 화면 캡쳐 · 자동 소리 감지 녹음 · 오디오/이미지 편집기",
-      "snag.featuresTitle": "v0.1.11 주요 기능"
+      "snag.featuresTitle": "v0.1.11 주요 기능",
+      "gallery.title": "실행 화면 미리보기",
+      "gallery.close": "닫기",
+      "snag.shot1": "파일 탐색기 — 로컬 미디어·이미지 목록 및 바로 편집",
+      "snag.shot2": "URL 다운로드 — MP4·MP3 원클릭 추출 및 진행률 표시",
+      "snag.shot3": "오디오/비디오 편집기 — 파형 구간 자르기·페이드·피치·볼륨 조절",
+      "snag.shot4": "내장 웹 브라우저 — 미디어 자동 감지·요소 선택·화면 캡쳐",
+      "typo.shot1": "WYSIWYG 편집 — 배경 이미지 위 몰입형 글쓰기 및 서식 툴바",
+      "typo.shot2": "테마·배경 설정 — 컬러 테마 및 Unsplash 배경화면 선택",
+      "typo.shot3": "소스 코드 모드 — 마크다운 원문 실시간 편집",
+      "typo.shot4": "포커스 모드 — 현재 작성 중인 문장 강조"
     },
     en: {
       "nav.download": "Downloads",
@@ -125,7 +135,17 @@
       "typo.subtitle": "Fast, Ultra-lightweight Real-time Markdown Editor",
       "typo.changelogTitle": "What's New in v0.2.49",
       "snag.subtitle": "Built-in Browser · Screen Capture · Auto Audio Recording · Audio & Image Editor",
-      "snag.featuresTitle": "Key Features in v0.1.11"
+      "snag.featuresTitle": "Key Features in v0.1.11",
+      "gallery.title": "Screenshots",
+      "gallery.close": "Close",
+      "snag.shot1": "Explorer — Browse local media & images and jump straight to editing",
+      "snag.shot2": "Downloads — One-click MP4/MP3 download with live progress",
+      "snag.shot3": "Audio & Video Editor — Waveform trim, fade, pitch shift, and volume control",
+      "snag.shot4": "Built-in Browser — Auto media detection, element picker, and screen capture",
+      "typo.shot1": "WYSIWYG Mode — Distraction-free writing over custom wallpaper with inline toolbar",
+      "typo.shot2": "Theme & Wallpaper — Color themes and Unsplash background picker",
+      "typo.shot3": "Source Mode — Real-time Markdown source editing",
+      "typo.shot4": "Focus Mode — Highlight the active line while typing"
     },
     ja: {
       "nav.download": "ダウンロード",
@@ -181,7 +201,17 @@
       "typo.subtitle": "超高速・超軽量リアルタイム Markdown エディタ",
       "typo.changelogTitle": "v0.2.49 主な変更点",
       "snag.subtitle": "内蔵ブラウザ · 画面キャプチャ · 自動音声録音 · 音声/画像エディタ",
-      "snag.featuresTitle": "v0.1.11 主な機能"
+      "snag.featuresTitle": "v0.1.11 主な機能",
+      "gallery.title": "スクリーンショット",
+      "gallery.close": "閉じる",
+      "snag.shot1": "エクスプローラー — ローカルメディア・画像の一覧表示と即時編集",
+      "snag.shot2": "ダウンロード — MP4/MP3 のワンクリック保存と進捗表示",
+      "snag.shot3": "音声・動画エディタ — 波形トリミング、フェード、ピッチ・音量調整",
+      "snag.shot4": "内蔵ブラウザ — メディア自動検出、要素選択、画面キャプチャ",
+      "typo.shot1": "WYSIWYG モード — 背景画像の上での没入執筆とインラインツールバー",
+      "typo.shot2": "テーマ・壁紙設定 — カラーテーマと Unsplash 背景選択",
+      "typo.shot3": "ソースモード — Markdown ソースのリアルタイム編集",
+      "typo.shot4": "フォーカスモード — 入力中の行をハイライト表示"
     },
     zh: {
       "nav.download": "下载",
@@ -237,7 +267,17 @@
       "typo.subtitle": "超快、超轻量实时 Markdown 编辑器",
       "typo.changelogTitle": "v0.2.49 主要更新",
       "snag.subtitle": "内置浏览器 · 屏幕截图 · 自动声音录制 · 音频/图像编辑器",
-      "snag.featuresTitle": "v0.1.11 主要功能"
+      "snag.featuresTitle": "v0.1.11 主要功能",
+      "gallery.title": "应用截图",
+      "gallery.close": "关闭",
+      "snag.shot1": "文件浏览器 — 浏览本地媒体与图片并一键进入编辑",
+      "snag.shot2": "URL 下载 — 一键下载 MP4/MP3 并实时显示进度",
+      "snag.shot3": "音视频编辑器 — 波形剪辑、淡入淡出、变调与音量调节",
+      "snag.shot4": "内置网页浏览器 — 自动媒体嗅探、元素选取与屏幕截图",
+      "typo.shot1": "所见即所得模式 — 自定义壁纸上的沉浸式写作与悬浮工具栏",
+      "typo.shot2": "主题与壁纸设置 — 多种配色主题与 Unsplash 壁纸选择",
+      "typo.shot3": "源码模式 — Markdown 原文实时编辑",
+      "typo.shot4": "专注模式 — 高亮当前正在编辑的段落"
     },
     es: {
       "nav.download": "Descargas",
@@ -293,7 +333,17 @@
       "typo.subtitle": "Editor Markdown en tiempo real rápido y ultraligero",
       "typo.changelogTitle": "Novedades en v0.2.49",
       "snag.subtitle": "Navegador integrado · Captura · Grabación automática · Editor de audio/imagen",
-      "snag.featuresTitle": "Funciones principales en v0.1.11"
+      "snag.featuresTitle": "Funciones principales en v0.1.11",
+      "gallery.title": "Capturas de pantalla",
+      "gallery.close": "Cerrar",
+      "snag.shot1": "Explorador — Lista de medios e imágenes locales con edición directa",
+      "snag.shot2": "Descargas — Descarga MP4/MP3 en un clic con progreso en vivo",
+      "snag.shot3": "Editor de audio y video — Recorte por forma de onda, fundidos, tono y volumen",
+      "snag.shot4": "Navegador integrado — Detección de medios, selector y captura de pantalla",
+      "typo.shot1": "Modo WYSIWYG — Escritura inmersiva sobre fondo con barra flotante",
+      "typo.shot2": "Temas y fondos — Paletas de color y selector de fondos Unsplash",
+      "typo.shot3": "Modo código — Edición de Markdown en tiempo real",
+      "typo.shot4": "Modo enfoque — Resaltado de la línea activa al escribir"
     }
   };
 
@@ -448,6 +498,34 @@
     });
   }
 
+  function initLightbox() {
+    var dialog = document.getElementById("shot-dialog");
+    var img = document.getElementById("shot-dialog-img");
+    var title = document.getElementById("shot-dialog-title");
+    var closeBtn = document.getElementById("shot-dialog-close");
+    if (!dialog || !img || !title) return;
+
+    document.querySelectorAll("[data-shot-src]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        img.src = btn.getAttribute("data-shot-src") || "";
+        img.alt = btn.getAttribute("data-shot-alt") || "";
+        var cap = btn.closest("figure") ? btn.closest("figure").querySelector("figcaption") : null;
+        title.textContent = cap ? cap.textContent : img.alt;
+        dialog.showModal();
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        dialog.close();
+      });
+    }
+
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var currentLang = detectLang();
     applyLang(currentLang);
@@ -470,5 +548,6 @@
     });
 
     initFeedback();
+    initLightbox();
   });
 })();

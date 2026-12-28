@@ -1,8 +1,7 @@
 (function () {
   var SUPPORTED = ["ko", "en", "ja", "zh", "es"];
   var STORAGE_KEY = "toolsinbox-lang";
-  // Cloudflare Workers 중계 API 배포 후 아래 URL을 입력하세요 (예: "https://toolsinbox-feedback.<subdomain>.workers.dev")
-  var FEEDBACK_API_URL = "";
+  var FEEDBACK_API_URL = "https://toolsinbox-feedback.typolang-workers.workers.dev";
 
   var REPOS = {
     typomm: {
@@ -48,7 +47,7 @@
       "fb.titlePlaceholder": "예: macOS에서 창 크기 조절 시 화면이 깜빡입니다",
       "fb.bodyLabel": "내용",
       "fb.bodyPlaceholder": "사용 중인 OS, 앱 버전, 재현 방법 또는 제안 내용을 자세히 적어주세요.",
-      "fb.hint": "제출 시 선택한 앱의 GitHub Issue 작성 페이지가 새 탭으로 열립니다.",
+      "fb.hint": "제출 시 로그인 없이 선택한 앱의 GitHub Issue에 바로 등록됩니다.",
       "fb.submit": "GitHub Issue로 접수하기",
       "fb.sending": "접수 중...",
       "fb.success": "접수가 완료되었습니다.",
@@ -104,7 +103,7 @@
       "fb.titlePlaceholder": "e.g. Window flickers when resizing on macOS",
       "fb.bodyLabel": "Details",
       "fb.bodyPlaceholder": "Please describe your OS, app version, steps to reproduce, or your suggestion.",
-      "fb.hint": "Submitting opens the pre-filled GitHub Issue form for the selected app in a new tab.",
+      "fb.hint": "Submissions are posted directly as a GitHub Issue without requiring a login.",
       "fb.submit": "Submit via GitHub Issue",
       "fb.sending": "Submitting...",
       "fb.success": "Your feedback has been submitted.",
@@ -160,7 +159,7 @@
       "fb.titlePlaceholder": "例: macOSでウィンドウサイズ変更時にちらつきます",
       "fb.bodyLabel": "詳細",
       "fb.bodyPlaceholder": "ご利用のOS、アプリバージョン、再現手順やご提案内容をご記入ください。",
-      "fb.hint": "送信すると、選択したアプリのGitHub Issue作成ページが新しいタブで開きます。",
+      "fb.hint": "送信すると、ログイン不要で選択したアプリのGitHub Issueに直接登録されます。",
       "fb.submit": "GitHub Issue で報告する",
       "fb.sending": "送信中...",
       "fb.success": "受付が完了しました。",
@@ -216,7 +215,7 @@
       "fb.titlePlaceholder": "例如：在 macOS 上调整窗口大小时画面闪烁",
       "fb.bodyLabel": "详细内容",
       "fb.bodyPlaceholder": "请填写操作系统、应用版本、复现步骤或具体建议。",
-      "fb.hint": "提交后将在新标签页打开对应应用的 GitHub Issue 创建页面。",
+      "fb.hint": "提交后无需登录即可直接创建对应应用的 GitHub Issue。",
       "fb.submit": "提交至 GitHub Issue",
       "fb.sending": "提交中...",
       "fb.success": "提交成功。",
@@ -272,7 +271,7 @@
       "fb.titlePlaceholder": "Ej.: La ventana parpadea al redimensionar en macOS",
       "fb.bodyLabel": "Detalles",
       "fb.bodyPlaceholder": "Indica tu sistema operativo, versión de la app, pasos para reproducir o tu sugerencia.",
-      "fb.hint": "Al enviar se abrirá una nueva pestaña con el formulario de GitHub Issue prellenado.",
+      "fb.hint": "Al enviar se creará el GitHub Issue en la app seleccionada sin iniciar sesión.",
       "fb.submit": "Enviar como GitHub Issue",
       "fb.sending": "Enviando...",
       "fb.success": "Tu comentario ha sido enviado.",

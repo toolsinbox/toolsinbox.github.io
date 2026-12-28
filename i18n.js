@@ -67,7 +67,7 @@
       "app.guideTitle": "설치 안내",
       "app.reportLink": "의견 / 버그 제보",
       "typo.subtitle": "초고속·초경량 실시간 마크다운 에디터",
-      "typo.changelogTitle": "v0.2.48 주요 변경 사항",
+      "typo.changelogTitle": "v0.2.49 주요 변경 사항",
       "snag.subtitle": "내장 웹 브라우저 · 화면 캡쳐 · 자동 소리 감지 녹음 · 오디오/이미지 편집기",
       "snag.featuresTitle": "v0.1.11 주요 기능"
     },
@@ -123,7 +123,7 @@
       "app.guideTitle": "Installation Guide",
       "app.reportLink": "Report Bug / Feedback",
       "typo.subtitle": "Fast, Ultra-lightweight Real-time Markdown Editor",
-      "typo.changelogTitle": "What's New in v0.2.48",
+      "typo.changelogTitle": "What's New in v0.2.49",
       "snag.subtitle": "Built-in Browser · Screen Capture · Auto Audio Recording · Audio & Image Editor",
       "snag.featuresTitle": "Key Features in v0.1.11"
     },
@@ -179,7 +179,7 @@
       "app.guideTitle": "インストール手順",
       "app.reportLink": "ご意見・バグ報告",
       "typo.subtitle": "超高速・超軽量リアルタイム Markdown エディタ",
-      "typo.changelogTitle": "v0.2.48 主な変更点",
+      "typo.changelogTitle": "v0.2.49 主な変更点",
       "snag.subtitle": "内蔵ブラウザ · 画面キャプチャ · 自動音声録音 · 音声/画像エディタ",
       "snag.featuresTitle": "v0.1.11 主な機能"
     },
@@ -235,7 +235,7 @@
       "app.guideTitle": "安装指南",
       "app.reportLink": "意见 / Bug 反馈",
       "typo.subtitle": "超快、超轻量实时 Markdown 编辑器",
-      "typo.changelogTitle": "v0.2.48 主要更新",
+      "typo.changelogTitle": "v0.2.49 主要更新",
       "snag.subtitle": "内置浏览器 · 屏幕截图 · 自动声音录制 · 音频/图像编辑器",
       "snag.featuresTitle": "v0.1.11 主要功能"
     },
@@ -291,7 +291,7 @@
       "app.guideTitle": "Guía de instalación",
       "app.reportLink": "Reportar error / Opinión",
       "typo.subtitle": "Editor Markdown en tiempo real rápido y ultraligero",
-      "typo.changelogTitle": "Novedades en v0.2.48",
+      "typo.changelogTitle": "Novedades en v0.2.49",
       "snag.subtitle": "Navegador integrado · Captura · Grabación automática · Editor de audio/imagen",
       "snag.featuresTitle": "Funciones principales en v0.1.11"
     }

@@ -433,7 +433,7 @@
       <section class="container feedback-band" id="feedback">
         <div class="feedback-head">
           <h2 data-i18n="fb.title">의견 및 버그 접수</h2>
-          <p data-i18n="fb.lead">앱 사용 중 발견한 버그나 개선 의견을 보내주시면 해당 앱의 GitHub 저장소 Issue에 등록됩니다.</p>
+          <p data-i18n="fb.lead">앱 사용 중 발견한 버그나 개선 의견을 자유롭게 보내주세요.</p>
         </div>
 
         <form class="stock-card feedback-form" id="feedback-form">
@@ -441,8 +441,8 @@
             <div class="field">
               <label class="field__label" for="fb-app" data-i18n="fb.appLabel">대상 앱</label>
               <select class="field__control" id="fb-app" name="app">
-                <option value="typomm">Typomm (imredcat/Typomm)</option>
-                <option value="snagmedia">SnagMedia (imredcat/SnagMedia)</option>
+                <option value="typomm">Typomm</option>
+                <option value="snagmedia">SnagMedia</option>
               </select>
             </div>
             <div class="field">
@@ -481,17 +481,15 @@
             ></textarea>
           </div>
 
-          <div
-            class="cf-turnstile"
-            id="turnstile-widget"
-            data-sitekey="0x4AAAAAAHFSJGvnbU9_LZVs"
-            data-action="feedback"
-            data-theme="light"
-          ></div>
-
           <div class="feedback-actions">
-            <p class="feedback-hint" data-i18n="fb.hint">제출 시 선택한 앱의 GitHub Issue 작성 페이지가 새 탭으로 열립니다.</p>
-            <button type="submit" class="btn btn--ink" id="fb-submit" data-i18n="fb.submit">GitHub Issue로 접수하기</button>
+            <div
+              class="cf-turnstile"
+              id="turnstile-widget"
+              data-sitekey="0x4AAAAAAHFSJGvnbU9_LZVs"
+              data-action="feedback"
+              data-theme="light"
+            ></div>
+            <button type="submit" class="btn btn--ink" id="fb-submit" data-i18n="fb.submit">의견 보내기</button>
           </div>
           <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
         </form>

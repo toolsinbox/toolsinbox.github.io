@@ -482,8 +482,9 @@
 
           <div class="feedback-actions">
             <p class="feedback-hint" data-i18n="fb.hint">제출 시 선택한 앱의 GitHub Issue 작성 페이지가 새 탭으로 열립니다.</p>
-            <button type="submit" class="btn btn--ink" data-i18n="fb.submit">GitHub Issue로 접수하기</button>
+            <button type="submit" class="btn btn--ink" id="fb-submit" data-i18n="fb.submit">GitHub Issue로 접수하기</button>
           </div>
+          <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>

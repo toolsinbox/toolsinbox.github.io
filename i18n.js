@@ -1,6 +1,8 @@
 (function () {
   var SUPPORTED = ["ko", "en", "ja", "zh", "es"];
   var STORAGE_KEY = "toolsinbox-lang";
+  // Cloudflare Workers 중계 API 배포 후 아래 URL을 입력하세요 (예: "https://toolsinbox-feedback.<subdomain>.workers.dev")
+  var FEEDBACK_API_URL = "";
 
   var REPOS = {
     typomm: {
@@ -48,6 +50,10 @@
       "fb.bodyPlaceholder": "사용 중인 OS, 앱 버전, 재현 방법 또는 제안 내용을 자세히 적어주세요.",
       "fb.hint": "제출 시 선택한 앱의 GitHub Issue 작성 페이지가 새 탭으로 열립니다.",
       "fb.submit": "GitHub Issue로 접수하기",
+      "fb.sending": "접수 중...",
+      "fb.success": "접수가 완료되었습니다.",
+      "fb.viewIssue": "등록된 Issue 보기",
+      "fb.error": "접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
       "app.recommended": "권장",
       "app.portable": "무설치 실행",
       "app.winPortable": "Windows (포터블)",
@@ -100,6 +106,10 @@
       "fb.bodyPlaceholder": "Please describe your OS, app version, steps to reproduce, or your suggestion.",
       "fb.hint": "Submitting opens the pre-filled GitHub Issue form for the selected app in a new tab.",
       "fb.submit": "Submit via GitHub Issue",
+      "fb.sending": "Submitting...",
+      "fb.success": "Your feedback has been submitted.",
+      "fb.viewIssue": "View Issue",
+      "fb.error": "Failed to submit feedback. Please try again later.",
       "app.recommended": "Recommended",
       "app.portable": "Portable",
       "app.winPortable": "Windows (Portable)",
@@ -152,6 +162,10 @@
       "fb.bodyPlaceholder": "ご利用のOS、アプリバージョン、再現手順やご提案内容をご記入ください。",
       "fb.hint": "送信すると、選択したアプリのGitHub Issue作成ページが新しいタブで開きます。",
       "fb.submit": "GitHub Issue で報告する",
+      "fb.sending": "送信中...",
+      "fb.success": "受付が完了しました。",
+      "fb.viewIssue": "登録されたIssueを見る",
+      "fb.error": "送信中にエラーが発生しました。しばらくしてから再度お試しください。",
       "app.recommended": "推奨",
       "app.portable": "インストール不要",
       "app.winPortable": "Windows (ポータブル)",
@@ -204,6 +218,10 @@
       "fb.bodyPlaceholder": "请填写操作系统、应用版本、复现步骤或具体建议。",
       "fb.hint": "提交后将在新标签页打开对应应用的 GitHub Issue 创建页面。",
       "fb.submit": "提交至 GitHub Issue",
+      "fb.sending": "提交中...",
+      "fb.success": "提交成功。",
+      "fb.viewIssue": "查看 Issue",
+      "fb.error": "提交失败，请稍后重试。",
       "app.recommended": "推荐",
       "app.portable": "免安装便携版",
       "app.winPortable": "Windows (便携版)",
@@ -256,6 +274,10 @@
       "fb.bodyPlaceholder": "Indica tu sistema operativo, versión de la app, pasos para reproducir o tu sugerencia.",
       "fb.hint": "Al enviar se abrirá una nueva pestaña con el formulario de GitHub Issue prellenado.",
       "fb.submit": "Enviar como GitHub Issue",
+      "fb.sending": "Enviando...",
+      "fb.success": "Tu comentario ha sido enviado.",
+      "fb.viewIssue": "Ver Issue",
+      "fb.error": "Error al enviar. Inténtalo de nuevo más tarde.",
       "app.recommended": "Recomendado",
       "app.portable": "Portátil",
       "app.winPortable": "Windows (Portátil)",
@@ -319,6 +341,8 @@
     var typeSel = document.getElementById("fb-type");
     var titleInput = document.getElementById("fb-title");
     var bodyInput = document.getElementById("fb-body");
+    var submitBtn = document.getElementById("fb-submit");
+    var statusEl = document.getElementById("feedback-status");
 
     var params = new URLSearchParams(window.location.search);
     var presetApp = params.get("app");
@@ -336,16 +360,74 @@
       var detail = (bodyInput ? bodyInput.value : "").trim();
       if (!title || !detail) return;
 
+      var lang = document.documentElement.lang || "ko";
+      var dict = T[lang] || T.ko;
       var ua = navigator.userAgent || "Unknown";
+      var fullTitle = "[" + typeText + "] " + title;
       var bodyText =
         "### App\n" + repo.name + "\n\n" +
         "### Type\n" + typeText + "\n\n" +
         "### Description\n" + detail + "\n\n" +
-        "### Environment\n- Language: " + (document.documentElement.lang || "ko") + "\n- User-Agent: `" + ua + "`\n";
+        "### Environment\n- Language: " + lang + "\n- User-Agent: `" + ua + "`\n";
+
+      if (FEEDBACK_API_URL) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = dict["fb.sending"];
+        }
+        if (statusEl) {
+          statusEl.className = "feedback-status";
+          statusEl.textContent = "";
+        }
+
+        fetch(FEEDBACK_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            app: appKey,
+            type: typeVal,
+            title: fullTitle,
+            body: bodyText
+          })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            form.reset();
+            if (appSel) appSel.value = appKey;
+            if (statusEl) {
+              statusEl.className = "feedback-status feedback-status--ok is-visible";
+              statusEl.textContent = dict["fb.success"] + " ";
+              if (data && data.html_url) {
+                var a = document.createElement("a");
+                a.href = data.html_url;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.textContent = dict["fb.viewIssue"] + (data.number ? " (#" + data.number + ")" : "");
+                statusEl.appendChild(a);
+              }
+            }
+          })
+          .catch(function () {
+            if (statusEl) {
+              statusEl.className = "feedback-status feedback-status--err is-visible";
+              statusEl.textContent = dict["fb.error"];
+            }
+          })
+          .finally(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = dict["fb.submit"];
+            }
+          });
+        return;
+      }
 
       var issueUrl =
         repo.url +
-        "?title=" + encodeURIComponent("[" + typeText + "] " + title) +
+        "?title=" + encodeURIComponent(fullTitle) +
         "&body=" + encodeURIComponent(bodyText) +
         "&labels=" + encodeURIComponent(typeVal);
 

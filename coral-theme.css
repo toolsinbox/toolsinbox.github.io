@@ -513,6 +513,35 @@ textarea.field__control {
   color: var(--color-muted);
 }
 
+.feedback-status {
+  margin: 0.25rem 0 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-input);
+  font-size: 0.875rem;
+  display: none;
+}
+
+.feedback-status.is-visible {
+  display: block;
+}
+
+.feedback-status--ok {
+  background: var(--color-coral-soft);
+  color: var(--color-ink);
+  border: 1px solid rgba(212, 92, 67, 0.35);
+}
+
+.feedback-status--ok a {
+  color: var(--color-coral-ink);
+  font-weight: 600;
+}
+
+.feedback-status--err {
+  background: #fdecec;
+  color: #8f1d1d;
+  border: 1px solid #f5bcbc;
+}
+
 /* Footer */
 .foot {
   border-top: 1px solid var(--color-rule);

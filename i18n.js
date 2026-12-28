@@ -352,8 +352,19 @@
       var saved = localStorage.getItem(STORAGE_KEY);
       if (saved && SUPPORTED.indexOf(saved) !== -1) return saved;
     } catch (e) {}
-    var nav = (navigator.language || "ko").toLowerCase().slice(0, 2);
-    return SUPPORTED.indexOf(nav) !== -1 ? nav : "ko";
+
+    var candidates = [];
+    if (Array.isArray(navigator.languages) && navigator.languages.length) {
+      candidates = navigator.languages;
+    } else if (navigator.language || navigator.userLanguage) {
+      candidates = [navigator.language || navigator.userLanguage];
+    }
+
+    for (var i = 0; i < candidates.length; i++) {
+      var code = String(candidates[i] || "").toLowerCase().split("-")[0].split("_")[0];
+      if (SUPPORTED.indexOf(code) !== -1) return code;
+    }
+    return "en";
   }
 
   function applyLang(lang) {

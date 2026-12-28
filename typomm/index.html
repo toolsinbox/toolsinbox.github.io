@@ -28,7 +28,14 @@
         <nav class="site__nav" aria-label="앱 목록">
           <a class="site__link" href="./" aria-current="page">Typomm</a>
           <a class="site__link" href="../snagmedia/">SnagMedia</a>
-          <a class="btn btn--card btn--sm" href="../">전체 앱</a>
+          <select id="lang-select" class="lang-select" aria-label="언어 선택" data-i18n-aria="nav.langLabel">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="es">Español</option>
+          </select>
+          <a class="btn btn--card btn--sm" href="../" data-i18n="nav.allApps">전체 앱</a>
         </nav>
       </div>
     </header>
@@ -44,7 +51,7 @@
             alt="Typomm 로고"
           />
           <h1 class="app-hero__title">Typomm</h1>
-          <p class="app-hero__subtitle">초고속·초경량 실시간 마크다운 에디터</p>
+          <p class="app-hero__subtitle" data-i18n="typo.subtitle">초고속·초경량 실시간 마크다운 에디터</p>
           <span class="stamp">v0.2.48 · 2026-12-28</span>
         </div>
       </section>
@@ -64,6 +71,7 @@
               class="btn btn--ink"
               href="./downloads/Typomm_0.2.48_aarch64.dmg"
               download="Typomm_0.2.48_aarch64.dmg"
+              data-i18n="app.macBtn"
             >
               macOS 다운로드 (.dmg)
             </a>
@@ -73,7 +81,7 @@
             <div>
               <div class="platform-row">
                 <h2 class="platform-name">Windows</h2>
-                <span class="tag tag--coral">권장</span>
+                <span class="tag tag--coral" data-i18n="app.recommended">권장</span>
               </div>
               <p class="platform-meta">64-bit (x64) · EXE 설치파일 · 7.0 MiB</p>
               <span class="file-name">Typomm_0.2.48_x64-setup.exe</span>
@@ -82,6 +90,7 @@
               class="btn btn--ink"
               href="./downloads/Typomm_0.2.48_x64-setup.exe"
               download="Typomm_0.2.48_x64-setup.exe"
+              data-i18n="app.winExeBtn"
             >
               Windows 다운로드 (.exe)
             </a>
@@ -100,6 +109,7 @@
               class="btn btn--card"
               href="./downloads/Typomm_0.2.48_x64_en-US.msi"
               download="Typomm_0.2.48_x64_en-US.msi"
+              data-i18n="app.winMsiBtn"
             >
               Windows 다운로드 (.msi)
             </a>
@@ -108,8 +118,8 @@
 
         <section class="stock-card">
           <div class="platform-row">
-            <h2 class="section-title" style="margin: 0">macOS 원클릭 자동 설치 / 업그레이드 (권장)</h2>
-            <span class="tag tag--coral">Gatekeeper 손상 경고 방지</span>
+            <h2 class="section-title" style="margin: 0" data-i18n="app.oneClickTitle">macOS 원클릭 자동 설치 / 업그레이드 (권장)</h2>
+            <span class="tag tag--coral" data-i18n="app.oneClickTag">Gatekeeper 손상 경고 방지</span>
           </div>
           <p class="helper-note">
             Apple 공증 없는 개인 빌드이므로 브라우저로 <code>.dmg</code>를 내려받아 설치하면 macOS에서
@@ -117,12 +127,12 @@
           </p>
           <div class="install-cmd-box">
             <code class="install-cmd-text" id="mac-install-cmd">curl -fsSL https://toolsinbox.github.io/typomm/install.sh | bash</code>
-            <button type="button" class="btn btn--card btn--sm" id="copy-install-cmd">복사</button>
+            <button type="button" class="btn btn--card btn--sm" id="copy-install-cmd" data-i18n="app.copy">복사</button>
           </div>
         </section>
 
         <section class="stock-card">
-          <h2 class="section-title">v0.2.48 주요 변경 사항</h2>
+          <h2 class="section-title" data-i18n="typo.changelogTitle">v0.2.48 주요 변경 사항</h2>
           <ul class="changelog-list">
             <li>
               <strong>macOS DMG 설치 창 배경 개선</strong>: 퍼블릭 도메인(CC0) 빈티지 타자기 실사 이미지에 밝은 톤·저채도 보정을 적용해 설치 아이콘(`Typomm.app`, `Applications`) 가독성을 높였습니다.
@@ -134,7 +144,7 @@
         </section>
 
         <section class="stock-card">
-          <h2 class="section-title">설치 안내</h2>
+          <h2 class="section-title" data-i18n="app.guideTitle">설치 안내</h2>
           <ul class="guide-list">
             <li>
               <strong>macOS (권장: 터미널 자동 설치)</strong>: 위 <code>curl -fsSL https://toolsinbox.github.io/typomm/install.sh | bash</code> 명령어를 실행하면 손상 경고 없이 바로 설치/업그레이드됩니다.
@@ -156,9 +166,12 @@
         <div class="foot__links">
           <a href="../">ToolsInbox</a>
           <a href="../snagmedia/">SnagMedia</a>
+          <a href="../?app=typomm#feedback" data-i18n="app.reportLink">의견 / 버그 제보</a>
         </div>
       </div>
     </footer>
+
+    <script src="../i18n.js"></script>
 
     <script>
       (function () {

@@ -28,7 +28,14 @@
         <nav class="site__nav" aria-label="앱 목록">
           <a class="site__link" href="../typomm/">Typomm</a>
           <a class="site__link" href="./" aria-current="page">SnagMedia</a>
-          <a class="btn btn--card btn--sm" href="../">전체 앱</a>
+          <select id="lang-select" class="lang-select" aria-label="언어 선택" data-i18n-aria="nav.langLabel">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="es">Español</option>
+          </select>
+          <a class="btn btn--card btn--sm" href="../" data-i18n="nav.allApps">전체 앱</a>
         </nav>
       </div>
     </header>
@@ -44,7 +51,7 @@
             alt="SnagMedia 로고"
           />
           <h1 class="app-hero__title">SnagMedia</h1>
-          <p class="app-hero__subtitle">내장 웹 브라우저 · 화면 캡쳐 · 자동 소리 감지 녹음 · 오디오/이미지 편집기</p>
+          <p class="app-hero__subtitle" data-i18n="snag.subtitle">내장 웹 브라우저 · 화면 캡쳐 · 자동 소리 감지 녹음 · 오디오/이미지 편집기</p>
           <span class="stamp" id="version-badge">v0.1.11 · 2026-12-27</span>
         </div>
       </section>
@@ -64,6 +71,7 @@
               id="mac-dmg-btn"
               class="btn btn--ink"
               href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.11/SnagMedia-0.1.11-arm64.dmg"
+              data-i18n="app.macBtn"
             >
               macOS 다운로드 (.dmg)
             </a>
@@ -73,7 +81,7 @@
             <div>
               <div class="platform-row">
                 <h2 class="platform-name">Windows</h2>
-                <span class="tag tag--coral">권장</span>
+                <span class="tag tag--coral" data-i18n="app.recommended">권장</span>
               </div>
               <p class="platform-meta">64-bit (x64) · ffmpeg · yt-dlp 내장 설치형</p>
               <span class="file-name" id="win-setup-name">SnagMedia.Setup.0.1.11.exe</span>
@@ -82,6 +90,7 @@
               id="win-setup-btn"
               class="btn btn--ink"
               href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.11/SnagMedia.Setup.0.1.11.exe"
+              data-i18n="app.winExeBtn"
             >
               Windows 다운로드 (.exe)
             </a>
@@ -90,8 +99,8 @@
           <article class="stock-card download-card">
             <div>
               <div class="platform-row">
-                <h2 class="platform-name">Windows (포터블)</h2>
-                <span class="tag">무설치 실행</span>
+                <h2 class="platform-name" data-i18n="app.winPortable">Windows (포터블)</h2>
+                <span class="tag" data-i18n="app.portable">무설치 실행</span>
               </div>
               <p class="platform-meta">64-bit (x64) · 단일 실행 파일</p>
               <span class="file-name" id="win-port-name">SnagMedia.0.1.11.exe</span>
@@ -100,6 +109,7 @@
               id="win-port-btn"
               class="btn btn--card"
               href="https://github.com/toolsinbox/toolsinbox.github.io/releases/download/snagmedia-v0.1.11/SnagMedia.0.1.11.exe"
+              data-i18n="app.winPortBtn"
             >
               포터블 다운로드 (.exe)
             </a>
@@ -108,8 +118,8 @@
 
         <section class="stock-card">
           <div class="platform-row">
-            <h2 class="section-title" style="margin: 0">macOS 원클릭 자동 설치 / 업그레이드 (권장)</h2>
-            <span class="tag tag--coral">Gatekeeper 손상 경고 방지</span>
+            <h2 class="section-title" style="margin: 0" data-i18n="app.oneClickTitle">macOS 원클릭 자동 설치 / 업그레이드 (권장)</h2>
+            <span class="tag tag--coral" data-i18n="app.oneClickTag">Gatekeeper 손상 경고 방지</span>
           </div>
           <p class="helper-note">
             Apple 공증 없는 개인 빌드이므로 브라우저로 <code>.dmg</code>를 내려받아 설치하면 macOS에서
@@ -117,12 +127,12 @@
           </p>
           <div class="install-cmd-box">
             <code class="install-cmd-text" id="mac-install-cmd">curl -fsSL https://toolsinbox.github.io/snagmedia/install.sh | bash</code>
-            <button type="button" class="btn btn--card btn--sm" id="copy-install-cmd">복사</button>
+            <button type="button" class="btn btn--card btn--sm" id="copy-install-cmd" data-i18n="app.copy">복사</button>
           </div>
         </section>
 
         <section class="stock-card">
-          <h2 class="section-title">v0.1.11 주요 기능</h2>
+          <h2 class="section-title" data-i18n="snag.featuresTitle">v0.1.11 주요 기능</h2>
           <ul class="changelog-list">
             <li>
               <strong>이미지 편집기 고도화 &amp; Rust 필터 30종</strong>: 다중 레이어, 자동 선택(W)·선택/이동(V/M: 사각형·삼각형·원형·직선·자유선택)·지우개(E: 브러시/선택 지우기)·펜(B)·도형(U)·채우기(G)·텍스트 레이어(T)·자르기(C), RGBA 색상, 밝기·대비·채도·추상·선명도·톤 커브, Rust 엔진 사진 필터 30종 및 단축키를 지원합니다.
@@ -161,7 +171,7 @@
         </section>
 
         <section class="stock-card">
-          <h2 class="section-title">설치 안내</h2>
+          <h2 class="section-title" data-i18n="app.guideTitle">설치 안내</h2>
           <ul class="guide-list">
             <li>
               <strong>macOS (권장: 터미널 자동 설치)</strong>: 위 <code>curl -fsSL https://toolsinbox.github.io/snagmedia/install.sh | bash</code> 명령어를 실행하면 손상 경고 없이 바로 설치/업그레이드됩니다.
@@ -183,9 +193,12 @@
         <div class="foot__links">
           <a href="../">ToolsInbox</a>
           <a href="../typomm/">Typomm</a>
+          <a href="../?app=snagmedia#feedback" data-i18n="app.reportLink">의견 / 버그 제보</a>
         </div>
       </div>
     </footer>
+
+    <script src="../i18n.js"></script>
 
     <script>
       (function () {

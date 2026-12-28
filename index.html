@@ -140,7 +140,7 @@
 
       /* Directory */
       .directory {
-        padding: 3.5rem 0;
+        padding-block: 3.5rem;
       }
 
       .directory__head {
@@ -170,7 +170,7 @@
       .app-entry {
         display: grid;
         grid-template-columns: 64px minmax(0, 1fr) auto;
-        gap: 1.375rem;
+        gap: 1.125rem;
         align-items: center;
       }
 
@@ -210,10 +210,16 @@
 
       .app-desc {
         margin: 0 0 0.625rem;
-        font-size: 0.90625rem;
+        font-size: 0.875rem;
         color: var(--color-ink-2);
-        max-width: 58ch;
+        max-width: none;
         text-wrap: pretty;
+      }
+
+      @media (max-width: 60em) {
+        .app-desc br {
+          display: none;
+        }
       }
 
       .app-specs {
@@ -327,7 +333,7 @@
                   <span class="desk-folio__name">Typomm</span>
                   <span class="stamp" id="hero-typomm-ver">v0.2.41</span>
                 </div>
-                <p class="desk-folio__meta">실시간 WYSIWYG 마크다운 에디터 · Tauri v2</p>
+                <p class="desk-folio__meta">실시간 WYSIWYG 마크다운 에디터</p>
               </div>
             </a>
 
@@ -360,7 +366,7 @@
                 <span class="stamp" id="typomm-ver">v0.2.41</span>
               </div>
               <p class="app-desc">
-                로컬 마크다운 문서를 지연 없이 열고 실시간으로 편집하는 초경량 마크다운 에디터입니다.
+                로컬 마크다운 문서를 지연 없이 열고 실시간으로 편집하는 초경량 마크다운 에디터입니다.<br />
                 WYSIWYG 미리보기와 소스 코드 편집을 한 창에서 빠르게 전환할 수 있습니다.
               </p>
               <ul class="app-specs">
@@ -381,7 +387,8 @@
                 <span class="stamp" id="snagmedia-ver">v0.1.9</span>
               </div>
               <p class="app-desc">
-                내장 웹 브라우저, 자동 소리 감지 녹음, 전체·영역 화면 캡쳐, 오디오·비디오·이미지 다중 탭 편집 기능을 하나로 묶은 미디어 유틸리티입니다.
+                내장 웹 브라우저, 자동 소리 감지 녹음, 전체·영역 화면 캡쳐, 오디오·비디오·이미지 다중 탭 편집<br />
+                기능을 하나로 묶은 미디어 유틸리티입니다.
               </p>
               <ul class="app-specs">
                 <li class="tag">macOS Apple Silicon (.dmg)</li>
